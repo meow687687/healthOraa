@@ -31,7 +31,7 @@ function BiomarkerCard({ biomarker }: { biomarker: Biomarker }) {
         <p className="text-xs font-mono uppercase tracking-wider text-text-muted">{biomarker.label}</p>
         <Badge tone={status === "healthy" ? "emerald" : "amber"}>{status === "healthy" ? "Healthy" : "Elevated"}</Badge>
       </div>
-      <p className="font-mono text-2xl font-bold tabular-nums text-white">
+      <p className="font-mono text-2xl font-bold tabular-nums text-text-primary">
         {latest.value} <span className="text-sm font-medium text-text-muted">{biomarker.unit}</span>
       </p>
       <RangeBar biomarker={biomarker} />

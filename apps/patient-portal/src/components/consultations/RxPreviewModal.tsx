@@ -9,7 +9,7 @@ export function RxPreviewModal({ prescription, onClose }: { prescription: Prescr
       <div className="space-y-5 overflow-y-auto pr-1">
         <header className="space-y-2 border-b border-aura-line pb-5">
           <p className={LABEL}>Digital prescription</p>
-          <h2 id="rx-title" className="text-lg font-bold tracking-tight text-white">
+          <h2 id="rx-title" className="text-lg font-bold tracking-tight text-text-primary">
             {prescription.diagnosis}
           </h2>
           <p className="font-mono text-xs text-text-secondary">

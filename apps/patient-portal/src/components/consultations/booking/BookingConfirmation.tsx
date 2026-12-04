@@ -27,7 +27,7 @@ export function BookingConfirmation({ receipt, onDone }: { receipt: BookingRecei
           <CheckCircle2 className="h-5 w-5" />
         </div>
         <div className="space-y-2">
-          <h3 className="text-lg font-bold tracking-tight text-white">{onHeld ? "Demo booking held on this device" : "Booking request saved"}</h3>
+          <h3 className="text-lg font-bold tracking-tight text-text-primary">{onHeld ? "Demo booking held on this device" : "Booking request saved"}</h3>
           <Badge tone="amber">{onHeld ? "Not sent to the clinic" : "Pending payment · not confirmed"}</Badge>
         </div>
       </div>

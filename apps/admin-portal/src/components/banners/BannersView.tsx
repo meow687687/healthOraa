@@ -204,7 +204,6 @@ export default function BannersView() {
     <div className="space-y-6">
       <ViewHeader
         icon={Megaphone}
-        tone="amber"
         title="App Banners"
         subtitle={
           banners

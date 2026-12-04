@@ -44,7 +44,6 @@ export default function ProgramsView() {
     <div className="space-y-6">
       <ViewHeader
         icon={Apple}
-        tone="emerald"
         title="Nutrition Programs"
         subtitle={
           programs

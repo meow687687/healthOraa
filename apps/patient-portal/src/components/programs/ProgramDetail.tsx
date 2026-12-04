@@ -53,7 +53,7 @@ export function ProgramDetail({
                 ref={titleRef}
                 id="program-detail-title"
                 tabIndex={-1}
-                className="rounded-sm text-xl font-bold leading-tight tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-aura-canvas sm:text-2xl"
+                className="rounded-sm text-xl font-bold leading-tight tracking-tight text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-aura-canvas sm:text-2xl"
               >
                 {program.title}
               </h2>

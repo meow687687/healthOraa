@@ -7,9 +7,9 @@ import { ERROR_TEXT, INPUT, LABEL } from "@healthoraa/ui";
 import { EMPTY_MEDICINE, FREQUENCY_OPTIONS } from "../../lib/prescriptionOptions";
 
 const ADD_BUTTON =
-  "inline-flex items-center gap-1.5 rounded-full border border-aura-line2 bg-aura-s3 text-accent-blue hover:bg-aura-s2 text-xs font-semibold py-1.5 px-3 transition-colors";
+  "inline-flex items-center gap-1.5 rounded border border-aura-line2 bg-aura-s3 text-accent-blue hover:bg-aura-s2 text-xs font-semibold py-1.5 px-3 transition-colors";
 const REMOVE_BUTTON =
-  "text-accent-red hover:bg-accent-red/10 p-1.5 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  "text-accent-red hover:bg-accent-red/10 p-1.5 rounded transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 
 function Field({
   id,

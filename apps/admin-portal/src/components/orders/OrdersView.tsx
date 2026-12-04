@@ -8,7 +8,7 @@ import type { OrderWithCustomer } from "../../hooks/useOrders";
 import { formatInr } from "../programs/programMeta";
 import { Badge } from "../ui/Badge";
 import { ViewHeader } from "../ui/ViewHeader";
-import { ERROR_BOX, INPUT, MONEY, NUM, PANEL, ROW_MICRO, TONE_CLASS, type Tone } from "../ui/tokens";
+import { ERROR_BOX, INPUT, MONEY, NUM, ROW_MICRO, TONE_CLASS, type Tone } from "../ui/tokens";
 import { cn } from "../../lib/cn";
 
 const STATUS_META: Record<OrderStatus, { label: string; tone: Tone }> = {
@@ -42,7 +42,7 @@ function StatusStepper({
     <div
       role="radiogroup"
       aria-label="Order status"
-      className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full bg-aura-s1 border border-aura-line p-1"
+      className="inline-flex max-w-full flex-wrap items-center gap-1 rounded bg-aura-s1 border border-aura-line p-1"
     >
       {WORKFLOW_STEPS.map((step, index) => {
         const selected = step === status;
@@ -58,7 +58,7 @@ function StatusStepper({
             onClick={() => onSelect(step)}
             title={`Set to ${meta.label}`}
             className={cn(
-              "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold font-mono transition-all disabled:opacity-50",
+              "inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-[11px] font-medium font-mono transition-colors disabled:opacity-50",
               selected
                 ? TONE_CLASS[meta.tone]
                 : completed
@@ -122,7 +122,7 @@ export default function OrdersView() {
       header: "Customer",
       cell: (order) => (
         <div className="min-w-0 max-w-xs">
-          <p className="font-semibold text-text-primary">{order.profiles.full_name}</p>
+          <p className="font-medium text-text-primary">{order.profiles.full_name}</p>
           <p className="text-xs text-text-muted line-clamp-1">{order.shipping_address}</p>
         </div>
       ),
@@ -218,19 +218,18 @@ export default function OrdersView() {
     <div className="space-y-6">
       <ViewHeader
         icon={Package}
-        tone="violet"
-        title="Customer Orders"
+        title="Customer orders"
         subtitle={
           orders
             ? `${orders.length} order${orders.length === 1 ? "" : "s"} · ${pendingCount} awaiting payment`
-            : "Loading orders..."
+            : "Loading orders"
         }
       />
 
       {isError && <div className={ERROR_BOX}>Could not load orders: {error.message}</div>}
 
       {!isError && (
-        <div className={cn(PANEL, "overflow-hidden")}>
+        <div>
           <DataTable
             caption="Customer orders"
             rows={orders ?? []}

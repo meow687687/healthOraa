@@ -61,7 +61,7 @@ export function UpcomingCard({ item }: { item: ConsultationItem }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1.5">
           <p className={LABEL}>Next consultation</p>
-          <h2 id="upcoming-title" className="text-xl font-bold tracking-tight text-white">
+          <h2 id="upcoming-title" className="text-xl font-bold tracking-tight text-text-primary">
             {item.doctorName}
           </h2>
           <p className="font-mono text-xs tabular-nums text-text-secondary">{formatIstDateTime(item.startsAt)} IST · {item.reference}</p>
@@ -71,7 +71,7 @@ export function UpcomingCard({ item }: { item: ConsultationItem }) {
 
       <div className="space-y-1">
         <p className={LABEL}>Starts in</p>
-        <p role="timer" className="font-mono text-3xl font-bold tabular-nums text-white">
+        <p role="timer" className="font-mono text-3xl font-bold tabular-nums text-text-primary">
           {formatCountdown(remaining)}
         </p>
       </div>

@@ -43,6 +43,7 @@ export const useProgramMessages = (program: ActiveProgram) => {
 
   return useQuery<ChatMessage[], Error>({
     queryKey: programMessagesKey(program.enrolmentId),
+    enabled: program.assignmentStatus === "assigned",
     queryFn: async () => {
       const thread =
         program.dataSource === "live"
@@ -67,6 +68,7 @@ export const useSendProgramMessage = (program: ActiveProgram) => {
     mutationFn: async (content) => {
       const parsed = programMessageSchema.safeParse({ content });
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Write a message before sending.");
+      if (program.assignmentStatus !== "assigned") throw new Error("Messaging opens after your nutritionist is assigned.");
 
       if (program.dataSource === "live") {
         const { data, error } = await supabase

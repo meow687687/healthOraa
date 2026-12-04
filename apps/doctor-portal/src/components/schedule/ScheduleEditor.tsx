@@ -82,7 +82,7 @@ export function ScheduleEditor({ view }: { view: ScheduleView }) {
       <section className={cn(PANEL, "space-y-4 lg:sticky lg:top-20 lg:z-10")}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold tracking-tight text-white">Weekly Schedule</h2>
+            <h2 className="text-lg font-bold tracking-tight text-text-primary">Weekly Schedule</h2>
             <p className="mt-0.5 text-xs text-text-secondary">{statusLine}</p>
           </div>
 

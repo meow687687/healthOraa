@@ -10,6 +10,7 @@ export const FALLBACK_PRACTITIONER_PROFILE: PractitionerProfile = {
   qualification: "MBBS, Dermatology",
   registrationNumber: "NMC-DEMO-001",
   verificationStatus: "verified",
+  practitionerType: "doctor",
   bio: "",
   consultationFeeInr: 799,
   slotDurationMinutes: 30,

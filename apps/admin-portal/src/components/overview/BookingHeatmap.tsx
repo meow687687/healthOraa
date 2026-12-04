@@ -58,7 +58,7 @@ export function BookingHeatmap({ summary }: { summary: DashboardSummary }) {
                         aria-label={`${day} ${hour}:00, ${count} bookings`}
                         title={`${day} ${hour}:00, ${count} bookings`}
                         className={cn("h-7 rounded-md", count === 0 && "bg-aura-s2")}
-                        style={count > 0 ? { backgroundColor: `rgba(67, 135, 246, ${0.18 + intensity * 0.82})` } : undefined}
+                        style={count > 0 ? { backgroundColor: `rgba(32, 104, 113,${0.16 + intensity * 0.84})` } : undefined}
                       />
                     );
                   })}
@@ -68,7 +68,7 @@ export function BookingHeatmap({ summary }: { summary: DashboardSummary }) {
             <div className="mt-4 flex items-center gap-2 text-[12px] text-text-muted" aria-hidden="true">
               <span>Fewer</span>
               {[0.2, 0.4, 0.6, 0.8, 1].map((level) => (
-                <span key={level} className="h-3 w-6 rounded-sm" style={{ backgroundColor: `rgba(67, 135, 246, ${level})` }} />
+                <span key={level} className="h-3 w-6 rounded-sm" style={{ backgroundColor: `rgba(32, 104, 113,${level})` }} />
               ))}
               <span>More</span>
             </div>

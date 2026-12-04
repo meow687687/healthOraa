@@ -1,9 +1,8 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { SkeletonBlock } from "@healthoraa/ui";
+import { Reveal, SkeletonBlock } from "@healthoraa/ui";
 import { ERROR_BOX } from "../ui/tokens";
 import { cn } from "../../lib/cn";
-import { formatCount, formatInrCompact, formatInrFull } from "../../lib/format";
 import { useAuth } from "../../context/AuthContext";
 import {
   useDashboardSummary,
@@ -15,7 +14,8 @@ import { ActivityFeed } from "./ActivityFeed";
 import { AttentionStrip } from "./AttentionStrip";
 import { BookingHeatmap } from "./BookingHeatmap";
 import { ConsultationFunnel } from "./ConsultationFunnel";
-import { KpiCard } from "./KpiCard";
+import { CompletionCard } from "./CompletionCard";
+import { RevenueHero } from "./RevenueHero";
 import { SignalsCard } from "./SignalsCard";
 import { StatusBars } from "./StatusBars";
 import { TopProducts } from "./TopProducts";
@@ -134,31 +134,13 @@ function Dashboard({
         <h2 id="kpi-title" className="sr-only">
           Key figures
         </h2>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-          <KpiCard
-            label="Captured revenue"
-            value={formatInrCompact(summary.kpis.revenue_inr.current)}
-            pair={summary.kpis.revenue_inr}
-            note={`${formatInrFull(summary.kpis.revenue_inr.current)} captured`}
-          />
-          <KpiCard
-            label="Orders"
-            value={formatCount(summary.kpis.orders.current)}
-            pair={summary.kpis.orders}
-            note="Shop orders placed"
-          />
-          <KpiCard
-            label="Consultation bookings"
-            value={formatCount(summary.kpis.bookings.current)}
-            pair={summary.kpis.bookings}
-            note="Confirmed after payment"
-          />
-          <KpiCard
-            label="New enrolments"
-            value={formatCount(summary.kpis.enrolments.current)}
-            pair={summary.kpis.enrolments}
-            note={`${formatCount(summary.signals.active_enrolments)} plans active now`}
-          />
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+          <Reveal className="xl:col-span-8">
+            <RevenueHero summary={summary} />
+          </Reveal>
+          <Reveal delay={80} className="xl:col-span-4">
+            <CompletionCard summary={summary} />
+          </Reveal>
         </div>
       </section>
 
@@ -183,6 +165,7 @@ function Dashboard({
         />
       </button>
 
+      <Reveal>
       <section
         id="overview-analytics"
         aria-label="Trends and breakdowns"
@@ -202,7 +185,9 @@ function Dashboard({
           </>
         ) : null}
       </section>
+      </Reveal>
 
+      <Reveal delay={80}>
       <section
         aria-label="Activity and checks"
         className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12"
@@ -211,6 +196,7 @@ function Dashboard({
         <TopProducts summary={summary} />
         <SignalsCard summary={summary} />
       </section>
+      </Reveal>
     </>
   );
 }
@@ -231,10 +217,9 @@ function OverviewSkeleton({ isPrototype }: { isPrototype: boolean }) {
   return (
     <div className="space-y-6" aria-busy="true" aria-label="Loading overview">
       <SkeletonBlock className="h-40" />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {[0, 1, 2, 3].map((card) => (
-          <SkeletonBlock key={card} className="h-48" />
-        ))}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+        <SkeletonBlock className="h-80 xl:col-span-8" />
+        <SkeletonBlock className="h-80 xl:col-span-4" />
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <SkeletonBlock className="h-80 lg:col-span-8" />

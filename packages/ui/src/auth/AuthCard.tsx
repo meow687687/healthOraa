@@ -26,7 +26,7 @@ export function AuthCard({
       <section className="w-full max-w-md rounded-3xl border border-aura-line bg-aura-s1 p-8 shadow-aura-elevated">
         <div className="space-y-3">
           {badge}
-          <h1 className="text-2xl font-bold tracking-tight text-white">{title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-text-primary">{title}</h1>
           <p className="text-sm text-text-secondary">{subtitle}</p>
         </div>
         <div className="mt-8">{children}</div>

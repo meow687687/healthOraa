@@ -11,10 +11,10 @@ export function SignalsCard({ summary }: { summary: DashboardSummary }) {
     { label: "Active programme enrolments", count: summary.signals.active_enrolments, watch: false },
   ];
   return (
-    <section aria-labelledby="signals-title" className="rounded-3xl border border-aura-line bg-aura-s1 p-5 shadow-aura-card md:p-6 lg:col-span-3">
+    <section aria-labelledby="signals-title" className="rounded-2xl border border-aura-line bg-aura-s1 p-5 md:p-6 lg:col-span-3">
       <div className="flex items-center gap-2">
         <Activity className="h-4 w-4 text-text-muted" aria-hidden="true" />
-        <h2 id="signals-title" className="text-base font-semibold text-text-primary">
+        <h2 id="signals-title" className="text-base font-medium text-text-primary">
           Checks
         </h2>
       </div>

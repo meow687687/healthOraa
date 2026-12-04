@@ -31,7 +31,7 @@ export function CategoryFilter({
             onClick={() => onChange(option.id)}
             className={cn(
               "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue",
-              on ? "bg-aura-s3 text-white" : "text-text-muted hover:text-text-primary",
+              on ? "bg-aura-s3 text-text-primary" : "text-text-muted hover:text-text-primary",
             )}
           >
             {option.label}

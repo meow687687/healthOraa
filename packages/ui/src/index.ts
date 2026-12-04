@@ -13,3 +13,5 @@ export * from "./DataTable";
 export * from "./nav";
 export { EmptyState } from "./EmptyState";
 export { SkeletonBlock } from "./Skeleton";
+export { Reveal } from "./Reveal";
+export { Gauge } from "./Gauge";

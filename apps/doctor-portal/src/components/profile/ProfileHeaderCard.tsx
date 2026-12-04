@@ -39,7 +39,7 @@ export function ProfileHeaderCard({ profile }: { profile: PractitionerProfile })
       </div>
 
       <div className="min-w-0 flex-1 space-y-2">
-        <h2 className="text-xl font-bold tracking-tight text-white">{profile.displayName}</h2>
+        <h2 className="text-xl font-bold tracking-tight text-text-primary">{profile.displayName}</h2>
         <p className="text-sm text-text-secondary">{profile.qualification}</p>
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={verification.tone}>{verification.label}</Badge>

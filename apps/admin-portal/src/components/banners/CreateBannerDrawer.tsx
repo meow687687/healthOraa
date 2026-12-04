@@ -103,7 +103,7 @@ export default function CreateBannerDrawer({ isOpen, onClose }: CreateBannerDraw
 
   return (
     <Drawer isOpen={isOpen} onClose={handleClose} labelledBy="create-banner-title">
-      <DrawerHeader eyebrow="App Carousel" title="Create Banner" titleId="create-banner-title" onClose={handleClose}>
+      <DrawerHeader eyebrow="App Carousel" title="Create banner" titleId="create-banner-title" onClose={handleClose}>
         <p className="text-xs text-text-secondary">Add a promotional card to the patient app carousel.</p>
       </DrawerHeader>
 
@@ -215,7 +215,7 @@ export default function CreateBannerDrawer({ isOpen, onClose }: CreateBannerDraw
 
         <div className="flex flex-col gap-3 pt-6 border-t border-aura-line">
           <button type="submit" disabled={createBanner.isPending} className={BTN_PRIMARY_BLOCK}>
-            {createBanner.isPending ? "Creating..." : "Create Banner"}
+            {createBanner.isPending ? "Creating" : "Create banner"}
           </button>
           <button type="button" onClick={handleClose} className={BTN_SECONDARY_BLOCK}>
             Cancel

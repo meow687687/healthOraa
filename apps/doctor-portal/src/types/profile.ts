@@ -1,4 +1,5 @@
 export type VerificationStatus = "pending" | "verified" | "rejected";
+export type PractitionerType = "doctor" | "nutritionist";
 
 // The doctor's own profile as the Profile tab shows it.
 export interface PractitionerProfile {
@@ -11,6 +12,7 @@ export interface PractitionerProfile {
   qualification: string;
   registrationNumber: string;
   verificationStatus: VerificationStatus;
+  practitionerType: PractitionerType;
   bio: string;
   consultationFeeInr: number;
   slotDurationMinutes: number;

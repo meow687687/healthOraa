@@ -411,14 +411,14 @@ isOneToOne: false
                   ]
                 },"practitioner_details": {
                   Row: {
-                    "avatar_url": string | null,"bio": string | null,"consultation_fee_inr": number,"created_at": string,"documents_url": string | null,"id": string,"is_active": boolean,"languages_spoken": (string)[] | null,"qualification": string,"registration_number": string,"rejection_reason": string | null,"signature_image_url": string | null,"slot_duration_minutes": number,"updated_at": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"years_of_experience": number | null
+                    "avatar_url": string | null,"bio": string | null,"consultation_fee_inr": number,"created_at": string,"documents_url": string | null,"id": string,"is_active": boolean,"languages_spoken": (string)[] | null,"practitioner_type": Database["public"]['Enums']["practitioner_type"],"qualification": string,"registration_number": string,"rejection_reason": string | null,"signature_image_url": string | null,"slot_duration_minutes": number,"updated_at": string | null,"verification_status": Database["public"]['Enums']["verification_status"],"years_of_experience": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"consultation_fee_inr"?: number,"created_at"?: string,"documents_url"?: string | null,"id": string,"is_active"?: boolean,"languages_spoken"?: (string)[] | null,"qualification": string,"registration_number": string,"rejection_reason"?: string | null,"signature_image_url"?: string | null,"slot_duration_minutes"?: number,"updated_at"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"years_of_experience"?: number | null
+                    "avatar_url"?: string | null,"bio"?: string | null,"consultation_fee_inr"?: number,"created_at"?: string,"documents_url"?: string | null,"id": string,"is_active"?: boolean,"languages_spoken"?: (string)[] | null,"practitioner_type"?: Database["public"]['Enums']["practitioner_type"],"qualification": string,"registration_number": string,"rejection_reason"?: string | null,"signature_image_url"?: string | null,"slot_duration_minutes"?: number,"updated_at"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"years_of_experience"?: number | null
                   }
                   Update: {
-                    "avatar_url"?: string | null,"bio"?: string | null,"consultation_fee_inr"?: number,"created_at"?: string,"documents_url"?: string | null,"id"?: string,"is_active"?: boolean,"languages_spoken"?: (string)[] | null,"qualification"?: string,"registration_number"?: string,"rejection_reason"?: string | null,"signature_image_url"?: string | null,"slot_duration_minutes"?: number,"updated_at"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"years_of_experience"?: number | null
+                    "avatar_url"?: string | null,"bio"?: string | null,"consultation_fee_inr"?: number,"created_at"?: string,"documents_url"?: string | null,"id"?: string,"is_active"?: boolean,"languages_spoken"?: (string)[] | null,"practitioner_type"?: Database["public"]['Enums']["practitioner_type"],"qualification"?: string,"registration_number"?: string,"rejection_reason"?: string | null,"signature_image_url"?: string | null,"slot_duration_minutes"?: number,"updated_at"?: string | null,"verification_status"?: Database["public"]['Enums']["verification_status"],"years_of_experience"?: number | null
                   }
                   Relationships: [
                     {
@@ -511,14 +511,14 @@ isOneToOne: false
                   ]
                 },"program_enrolments": {
                   Row: {
-                    "created_at": string,"dietitian_id": string | null,"expires_at": string,"id": string,"patient_id": string,"program_id": string,"started_at": string,"status": string
+                    "assignment_status": Database["public"]['Enums']["program_assignment_status"],"assigned_at": string | null,"created_at": string,"dietitian_id": string | null,"expires_at": string,"id": string,"patient_id": string,"program_id": string,"started_at": string,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"dietitian_id"?: string | null,"expires_at": string,"id"?: string,"patient_id": string,"program_id": string,"started_at"?: string,"status"?: string
+                    "assignment_status"?: Database["public"]['Enums']["program_assignment_status"],"assigned_at"?: string | null,"created_at"?: string,"dietitian_id"?: string | null,"expires_at": string,"id"?: string,"patient_id": string,"program_id": string,"started_at"?: string,"status"?: string
                   }
                   Update: {
-                    "created_at"?: string,"dietitian_id"?: string | null,"expires_at"?: string,"id"?: string,"patient_id"?: string,"program_id"?: string,"started_at"?: string,"status"?: string
+                    "assignment_status"?: Database["public"]['Enums']["program_assignment_status"],"assigned_at"?: string | null,"created_at"?: string,"dietitian_id"?: string | null,"expires_at"?: string,"id"?: string,"patient_id"?: string,"program_id"?: string,"started_at"?: string,"status"?: string
                   }
                   Relationships: [
                     {
@@ -587,6 +587,16 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"portal_operations_settings": {
+                  Row: { "consultations_enabled": boolean,"id": boolean,"monthly_nutrition_capacity": number,"shop_enabled": boolean,"updated_at": string }
+                  Insert: { "consultations_enabled"?: boolean,"id"?: boolean,"monthly_nutrition_capacity"?: number,"shop_enabled"?: boolean,"updated_at"?: string }
+                  Update: { "consultations_enabled"?: boolean,"id"?: boolean,"monthly_nutrition_capacity"?: number,"shop_enabled"?: boolean,"updated_at"?: string }
+                  Relationships: []
+                },"program_enrolment_fulfilments": {
+                  Row: { "created_at": string,"enrolment_id": string | null,"id": string,"order_id": string,"payment_id": string }
+                  Insert: { "created_at"?: string,"enrolment_id"?: string | null,"id"?: string,"order_id": string,"payment_id": string }
+                  Update: { "created_at"?: string,"enrolment_id"?: string | null,"id"?: string,"order_id"?: string,"payment_id"?: string }
+                  Relationships: [{ foreignKeyName: "program_enrolment_fulfilments_enrolment_id_fkey"; columns: ["enrolment_id"]; isOneToOne: false; referencedRelation: "program_enrolments"; referencedColumns: ["id"] }]
                 },"programs": {
                   Row: {
                     "category": Database["public"]['Enums']["program_category"],"created_at": string,"description": string | null,"duration_days": number,"id": string,"intro_video_url": string | null,"is_active": boolean,"price_inr": number,"title": string
@@ -667,7 +677,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_dashboard_summary":
+            "admin_assign_program_nutritionist":
+{ Args: { "p_enrolment_id": string,"p_nutritionist_id": string }; Returns: Database["public"]['Tables']["program_enrolments"]["Row"]
+                           },
+"admin_dashboard_summary":
 { Args: { "p_days"?: number }; Returns: Json
                            },
 "block_patient_push_delivery":
@@ -768,6 +781,12 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"fulfill_program_enrolment_from_payment":
+{ Args: { "p_order_id": string,"p_payment_id": string }; Returns: { "assignment_status": Database["public"]['Enums']["program_assignment_status"] | null,"dietitian_id": string | null,"duplicate": boolean,"enrolment_id": string | null }[]
+                           },
+"get_customer_feature_flags":
+{ Args: Record<PropertyKey, never>; Returns: { "consultations_enabled": boolean,"shop_enabled": boolean }[]
+                           },
 "get_patient_documents":
 { Args: { "p_patient_id": string }; Returns: {
               "category": Database["public"]['Enums']["diagnostic_category"],
@@ -884,6 +903,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"update_portal_operations_settings":
+{ Args: { "p_consultations_enabled": boolean,"p_monthly_nutrition_capacity": number,"p_shop_enabled": boolean }; Returns: Database["public"]['Tables']["portal_operations_settings"]["Row"]
+                           },
 "update_practitioner_profile":
 { Args: { "p_bio": string,"p_consultation_fee_inr": number,"p_languages": (string)[],"p_qualification": string,"p_slot_duration_minutes": number,"p_years_of_experience": number }; Returns: {
               "avatar_url": string | null,
@@ -894,6 +916,7 @@ isOneToOne: false
 "id": string,
 "is_active": boolean,
 "languages_spoken": (string)[] | null,
+"practitioner_type": Database["public"]['Enums']["practitioner_type"],
 "qualification": string,
 "registration_number": string,
 "rejection_reason": string | null,
@@ -911,7 +934,7 @@ isOneToOne: false
       } }
           }
           Enums: {
-            "banner_target_type": "program"|"doctor"|"shop_product"|"external_url","booking_status": "pending_payment"|"confirmed"|"cancelled"|"rescheduled","compliance_request_status": "pending"|"processing"|"completed"|"rejected","compliance_request_type": "data_export"|"erasure_request"|"consent_withdrawal","consultation_status": "scheduled"|"in_progress"|"completed"|"cancelled","diagnostic_category": "blood_panel"|"imaging_radiology"|"prescription"|"discharge_summary"|"other","order_status": "pending"|"paid"|"shipped"|"delivered"|"cancelled","payment_gateway": "razorpay"|"upi_direct","payment_status": "initiated"|"captured"|"failed"|"refunded"|"refund_review","product_category": "supplements"|"ayurvedic"|"skincare"|"equipment","program_category": "weight_management"|"pcod_pcos"|"dermato_nutrition"|"custom","user_role": "patient"|"practitioner"|"admin","verification_status": "pending"|"verified"|"rejected"
+            "banner_target_type": "program"|"doctor"|"shop_product"|"external_url","booking_status": "pending_payment"|"confirmed"|"cancelled"|"rescheduled","compliance_request_status": "pending"|"processing"|"completed"|"rejected","compliance_request_type": "data_export"|"erasure_request"|"consent_withdrawal","consultation_status": "scheduled"|"in_progress"|"completed"|"cancelled","diagnostic_category": "blood_panel"|"imaging_radiology"|"prescription"|"discharge_summary"|"other","order_status": "pending"|"paid"|"shipped"|"delivered"|"cancelled","payment_gateway": "razorpay"|"upi_direct","payment_status": "initiated"|"captured"|"failed"|"refunded"|"refund_review","practitioner_type": "doctor"|"nutritionist","program_assignment_status": "pending"|"assigned"|"not_required","product_category": "supplements"|"ayurvedic"|"skincare"|"equipment","program_category": "weight_management"|"pcod_pcos"|"dermato_nutrition"|"custom","user_role": "patient"|"practitioner"|"admin","verification_status": "pending"|"verified"|"rejected"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1031,7 +1054,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "banner_target_type": ["program", "doctor", "shop_product", "external_url"],"booking_status": ["pending_payment", "confirmed", "cancelled", "rescheduled"],"compliance_request_status": ["pending", "processing", "completed", "rejected"],"compliance_request_type": ["data_export", "erasure_request", "consent_withdrawal"],"consultation_status": ["scheduled", "in_progress", "completed", "cancelled"],"diagnostic_category": ["blood_panel", "imaging_radiology", "prescription", "discharge_summary", "other"],"order_status": ["pending", "paid", "shipped", "delivered", "cancelled"],"payment_gateway": ["razorpay", "upi_direct"],"payment_status": ["initiated", "captured", "failed", "refunded", "refund_review"],"product_category": ["supplements", "ayurvedic", "skincare", "equipment"],"program_category": ["weight_management", "pcod_pcos", "dermato_nutrition", "custom"],"user_role": ["patient", "practitioner", "admin"],"verification_status": ["pending", "verified", "rejected"]
+            "banner_target_type": ["program", "doctor", "shop_product", "external_url"],"booking_status": ["pending_payment", "confirmed", "cancelled", "rescheduled"],"compliance_request_status": ["pending", "processing", "completed", "rejected"],"compliance_request_type": ["data_export", "erasure_request", "consent_withdrawal"],"consultation_status": ["scheduled", "in_progress", "completed", "cancelled"],"diagnostic_category": ["blood_panel", "imaging_radiology", "prescription", "discharge_summary", "other"],"order_status": ["pending", "paid", "shipped", "delivered", "cancelled"],"payment_gateway": ["razorpay", "upi_direct"],"payment_status": ["initiated", "captured", "failed", "refunded", "refund_review"],"practitioner_type": ["doctor", "nutritionist"],"program_assignment_status": ["pending", "assigned", "not_required"],"product_category": ["supplements", "ayurvedic", "skincare", "equipment"],"program_category": ["weight_management", "pcod_pcos", "dermato_nutrition", "custom"],"user_role": ["patient", "practitioner", "admin"],"verification_status": ["pending", "verified", "rejected"]
           }
         }
 } as const

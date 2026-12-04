@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { withSingleFallback } from "@healthoraa/ui";
-import type { ProgramCategory } from "@healthoraa/types";
+import type { Database, ProgramCategory } from "@healthoraa/types";
 import { supabase } from "../lib/supabase";
 import { usePatient } from "../context/PatientContext";
 import { programDayFor } from "../lib/programDay";
@@ -12,12 +12,13 @@ import type { ActiveProgram, ActiveProgramData, DayLog, MealId, ProgramNote } fr
 export const activeProgramKey = (patientId: string) => ["program", "active", patientId] as const;
 
 const ENROLMENT_SELECT =
-  "id, started_at, expires_at, programs(title, category, duration_days)";
+  "id, started_at, expires_at, assignment_status, programs(title, category, duration_days)";
 
 interface EnrolmentRow {
   id: string;
   started_at: string;
   expires_at: string;
+  assignment_status: Database["public"]["Enums"]["program_assignment_status"];
   programs: { title: string; category: ProgramCategory; duration_days: number } | null;
   dietitianName: string | null;
 }
@@ -45,7 +46,8 @@ export const toActiveProgram = (row: EnrolmentRow, now: Date, latestNote: Progra
     currentDay: programDayFor(row.started_at, durationDays, now),
     startsAt: row.started_at,
     expiresAt: row.expires_at,
-    nutritionist: row.dietitianName ? { name: row.dietitianName } : null,
+    assignmentStatus: row.assignment_status,
+    nutritionist: row.assignment_status === "assigned" && row.dietitianName ? { name: row.dietitianName } : null,
     latestNote,
     dataSource: "live",
   };

@@ -9,6 +9,7 @@ export const FALLBACK_PROGRAM: ActiveProgram = {
   currentDay: 18,
   startsAt: "2026-10-25T00:00:00+05:30",
   expiresAt: "2026-12-24T23:59:59+05:30",
+  assignmentStatus: "assigned",
   nutritionist: { name: "Sample care team" },
   latestNote: null,
   dataSource: "mock",

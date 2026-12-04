@@ -122,7 +122,7 @@ export function WeekGrid({
                     key={rule.id}
                     title={`Available ${rule.start_time} to ${rule.end_time}`}
                     aria-hidden="true"
-                    className="absolute inset-x-1 overflow-hidden rounded-xl border border-accent-emerald/35 border-l-2 border-l-accent-emerald bg-gradient-to-br from-accent-emerald/20 via-accent-emerald/10 to-accent-blue/10 shadow-sm"
+                    className="absolute inset-x-1 overflow-hidden rounded-xl border border-accent-emerald/35 border-l-2 border-l-accent-emerald bg-gradient-to-br from-accent-emerald/20 via-accent-emerald/10 to-accent-blue/10"
                     style={{
                       top: percent(start),
                       height: `${(visibleDuration / SPAN) * 100}%`,

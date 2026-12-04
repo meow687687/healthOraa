@@ -1,17 +1,16 @@
 import { Package } from "lucide-react";
 import { EmptyState } from "@healthoraa/ui";
 import { formatCount } from "../../lib/format";
-import { cn } from "../../lib/cn";
 import type { DashboardSummary } from "../../hooks/useDashboardSummary";
 import { ChartCard, ValueTable } from "./ChartCard";
 
 // Orders in the order they flow through the business. A bar is the share of the largest status.
-const FLOW: { key: string; label: string; tone: string }[] = [
-  { key: "pending", label: "Pending", tone: "bg-accent-amber" },
-  { key: "paid", label: "Paid", tone: "bg-accent-blue" },
-  { key: "shipped", label: "Shipped", tone: "bg-accent-violet" },
-  { key: "delivered", label: "Delivered", tone: "bg-accent-emerald" },
-  { key: "cancelled", label: "Cancelled", tone: "bg-text-muted" },
+const FLOW: { key: string; label: string }[] = [
+  { key: "pending", label: "Pending" },
+  { key: "paid", label: "Paid" },
+  { key: "shipped", label: "Shipped" },
+  { key: "delivered", label: "Delivered" },
+  { key: "cancelled", label: "Cancelled" },
 ];
 
 export function StatusBars({ summary }: { summary: DashboardSummary }) {
@@ -33,13 +32,10 @@ export function StatusBars({ summary }: { summary: DashboardSummary }) {
               <li key={step.key}>
                 <div className="flex items-center justify-between text-[13px]">
                   <span className="text-text-secondary">{step.label}</span>
-                  <span className="font-mono tabular-nums text-text-primary">{formatCount(step.count)}</span>
+                  <span className="tabular-nums text-text-primary">{formatCount(step.count)}</span>
                 </div>
-                <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-aura-s3" aria-hidden="true">
-                  <div
-                    className={cn("h-full rounded-full", step.tone)}
-                    style={{ width: max === 0 ? "0%" : `${(step.count / max) * 100}%` }}
-                  />
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-aura-s3" aria-hidden="true">
+                  <div className="h-full rounded-full bg-text-secondary/60" style={{ width: max === 0 ? "0%" : `${(step.count / max) * 100}%` }} />
                 </div>
               </li>
             ))}

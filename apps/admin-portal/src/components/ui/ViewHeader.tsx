@@ -1,34 +1,30 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { cn } from "../../lib/cn";
-import { PANEL, TONE_CLASS, type Tone } from "./tokens";
 
-// Summary card at the top of every admin view.
+// Heading block for the current admin view. The sticky shell header already provides the page-level h1.
 export function ViewHeader({
   icon: Icon,
-  tone,
   title,
   subtitle,
   action,
 }: {
   icon: LucideIcon;
-  tone: Tone;
   title: string;
   subtitle: string;
   action?: ReactNode;
 }) {
   return (
-    <div className={cn(PANEL, "flex flex-wrap items-center justify-between gap-4")}>
-      <div className="flex items-center gap-4 min-w-0">
-        <div className={cn("p-3 rounded-full border", TONE_CLASS[tone])}>
-          <Icon className="w-5 h-5" />
-        </div>
+    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-aura-line pb-6">
+      <div className="flex min-w-0 items-start gap-4">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded border border-aura-line bg-aura-s1 text-text-secondary">
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
         <div className="min-w-0">
-          <h2 className="text-lg font-bold text-white tracking-tight">{title}</h2>
-          <p className="text-xs text-text-secondary mt-0.5">{subtitle}</p>
+          <h2 className="font-display text-heading-sm font-medium tracking-tight text-text-primary md:text-heading">{title}</h2>
+          <p className="mt-1.5 max-w-2xl text-caption leading-relaxed text-text-secondary">{subtitle}</p>
         </div>
       </div>
-      {action}
-    </div>
+      {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
+    </header>
   );
 }

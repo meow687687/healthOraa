@@ -6,6 +6,7 @@
     "@healthoraa/types": "workspace:*",
     "@healthoraa/validation": "workspace:*",
     "@hookform/resolvers": "^7.0.5",
+    "@sentry/react-native": "^8.37.0",
     "@supabase/supabase-js": "^2.119.0",
     "@tanstack/react-query": "^5.107.1",
     "expo": "~58.0.23",

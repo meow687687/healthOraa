@@ -64,7 +64,7 @@ export default function HealthLockerView() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <p className={LABEL}>Health Locker</p>
-          <h2 className="text-xl font-bold tracking-tight text-white">Diagnostic records and trends</h2>
+          <h2 className="text-xl font-bold tracking-tight text-text-primary">Diagnostic records and trends</h2>
         </div>
         <button type="button" onClick={() => setUploading(true)} className={BTN_PRIMARY}>
           <Upload className="h-4 w-4" />

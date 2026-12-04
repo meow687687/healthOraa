@@ -7,10 +7,11 @@ import {
   Receipt,
   ShoppingBag,
   Stethoscope,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
-export type TabId = "overview" | "practitioners" | "programs" | "shop" | "orders" | "banners" | "finance" | "compliance";
+export type TabId = "overview" | "practitioners" | "nutrition" | "programs" | "shop" | "orders" | "banners" | "finance" | "compliance";
 
 export interface NavItem {
   id: TabId;
@@ -31,7 +32,8 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "operations",
     title: "Operations",
     items: [
-      { id: "practitioners", label: "Doctors", icon: Stethoscope },
+      { id: "practitioners", label: "Practitioners", icon: Stethoscope },
+      { id: "nutrition", label: "Nutrition Ops", icon: Users },
       { id: "orders", label: "Orders", icon: Package },
       { id: "compliance", label: "Compliance", icon: FileCheck2 },
     ],

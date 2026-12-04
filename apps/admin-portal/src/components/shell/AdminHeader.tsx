@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { AccountMenu } from "@healthoraa/ui";
 import { Badge } from "../ui/Badge";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface AdminHeaderProps {
   title: string;
@@ -31,6 +32,8 @@ export function AdminHeader({ title, groupLabel, email, role, isDemoData, onSign
           <span className="hidden text-[13px] lg:inline">Jump to</span>
           <kbd className="hidden rounded-md border border-aura-line2 px-1.5 font-mono text-[12px] lg:inline">Ctrl K</kbd>
         </button>
+
+        <ThemeToggle />
 
         {isDemoData ? (
           <Badge tone="violet" className="text-xs">

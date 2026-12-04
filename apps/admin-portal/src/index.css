@@ -5,8 +5,88 @@
 /* Instrument Sans gives headings and controls a shared voice; Arimo keeps clinical copy easy to read. */
 :root {
   color-scheme: light;
+  --healthoraa-canvas: 245 245 243;
+  --healthoraa-s1: 255 255 255;
+  --healthoraa-s2: 245 245 243;
+  --healthoraa-s3: 233 235 233;
+  --healthoraa-aura-line: 62 60 67;
+  --healthoraa-frame: 0 6 71;
+  --healthoraa-indigo: 0 6 71;
+  --healthoraa-blush: 243 234 229;
+  --healthoraa-ink: 43 40 47;
+  --healthoraa-coral: 255 126 133;
+  --healthoraa-peach: 253 213 195;
+  --healthoraa-peach-ink: 62 60 67;
+  --healthoraa-peach-soft: 253 215 245;
+  --healthoraa-bubblegum: 253 215 245;
+  --healthoraa-mint: 189 237 213;
+  --healthoraa-accent-blue: 14 24 137;
+  --healthoraa-accent-action: 255 126 133;
+  --healthoraa-accent-teal: 32 104 113;
+  --healthoraa-accent-emerald: 34 119 77;
+  --healthoraa-accent-fern: 64 172 118;
+  --healthoraa-accent-amber: 138 82 0;
+  --healthoraa-accent-persimmon: 255 165 65;
+  --healthoraa-accent-red: 176 42 91;
+  --healthoraa-accent-violet: 14 24 137;
+  --healthoraa-accent-orange: 255 165 65;
+  --healthoraa-accent-lilac: 124 128 173;
+  --healthoraa-text-primary: 62 60 67;
+  --healthoraa-text-secondary: 85 82 91;
+  --healthoraa-text-muted: 103 99 110;
+  --focus-ring-color: #206871;
+  --chart-grid: #e8eef1;
+  --chart-axis: #5e6c76;
+  --chart-tooltip-background: #ffffff;
+  --chart-tooltip-border: rgba(16, 42, 52, 0.16);
+  --chart-tooltip-text: #13222b;
+  --chart-previous: #a7b3bb;
+  --chart-current: #206871;
+  --chart-current-outline: #ffffff;
   --font-display: "Instrument Sans", system-ui, sans-serif;
   --font-body: Arimo, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --healthoraa-canvas: 17 20 27;
+  --healthoraa-s1: 25 30 40;
+  --healthoraa-s2: 34 40 53;
+  --healthoraa-s3: 46 53 68;
+  --healthoraa-aura-line: 203 212 226;
+  --healthoraa-frame: 7 10 30;
+  --healthoraa-indigo: 7 10 30;
+  --healthoraa-blush: 38 34 43;
+  --healthoraa-ink: 43 40 47;
+  --healthoraa-coral: 255 126 133;
+  --healthoraa-peach: 42 40 53;
+  --healthoraa-peach-ink: 229 231 238;
+  --healthoraa-peach-soft: 48 41 60;
+  --healthoraa-bubblegum: 48 41 60;
+  --healthoraa-mint: 32 56 47;
+  --healthoraa-accent-blue: 160 168 255;
+  --healthoraa-accent-action: 255 126 133;
+  --healthoraa-accent-teal: 103 195 191;
+  --healthoraa-accent-emerald: 113 211 153;
+  --healthoraa-accent-fern: 92 202 140;
+  --healthoraa-accent-amber: 236 185 93;
+  --healthoraa-accent-persimmon: 255 181 96;
+  --healthoraa-accent-red: 255 135 166;
+  --healthoraa-accent-violet: 174 179 255;
+  --healthoraa-accent-orange: 255 185 105;
+  --healthoraa-accent-lilac: 182 185 220;
+  --healthoraa-text-primary: 237 239 245;
+  --healthoraa-text-secondary: 198 204 216;
+  --healthoraa-text-muted: 150 159 175;
+  --focus-ring-color: #83dad5;
+  --chart-grid: #343d4d;
+  --chart-axis: #a6afc0;
+  --chart-tooltip-background: #191e28;
+  --chart-tooltip-border: rgba(203, 212, 226, 0.22);
+  --chart-tooltip-text: #edf0f6;
+  --chart-previous: #8993a7;
+  --chart-current: #67c3bf;
+  --chart-current-outline: #191e28;
 }
 
 body {
@@ -34,8 +114,35 @@ button,
 }
 
 ::selection {
-  background: #ff7e85;
-  color: #2b282f;
+  background: rgb(var(--healthoraa-coral));
+  color: rgb(var(--healthoraa-ink));
+}
+
+html.theme-changing :where(*, *::before, *::after) {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.theme-switcher__icon {
+  transition: opacity 180ms ease, transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.theme-switcher__icon--visible {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-switcher__icon--hidden {
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-changing :where(*, *::before, *::after),
+  .theme-switcher__icon {
+    transition-duration: 0.01ms;
+  }
 }
 
 /* Horizontal table scrolling on narrow screens. The first column stays pinned so row identity is never lost. */
@@ -48,9 +155,9 @@ button,
   position: sticky;
   left: 0;
   z-index: 1;
-  background-color: #ffffff;
+  background-color: rgb(var(--healthoraa-s1));
 }
 
 .table-scroll tbody tr:hover td:first-child {
-  background-color: #f5f5f3;
+  background-color: rgb(var(--healthoraa-s2));
 }

@@ -73,10 +73,10 @@ export default function RevenueChart({
                   data={rows}
                   margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
                 >
-                  <CartesianGrid stroke="#E8EEF1" vertical={false} />
+                  <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fill: "#5E6C76", fontSize: 12 }}
+                    tick={{ fill: "var(--chart-axis)", fontSize: 12 }}
                     tickLine={false}
                     axisLine={false}
                     interval="preserveStartEnd"
@@ -84,18 +84,18 @@ export default function RevenueChart({
                   />
                   <YAxis
                     tickFormatter={formatInrCompact}
-                    tick={{ fill: "#5E6C76", fontSize: 12 }}
+                    tick={{ fill: "var(--chart-axis)", fontSize: 12 }}
                     tickLine={false}
                     axisLine={false}
                     width={64}
                   />
                   <Tooltip
-                    cursor={{ stroke: "#5E6C76", strokeOpacity: 0.4 }}
+                    cursor={{ stroke: "var(--chart-axis)", strokeOpacity: 0.4 }}
                     contentStyle={{
-                      background: "#FFFFFF",
-                      border: "1px solid rgba(16, 42, 52, 0.16)",
+                      background: "var(--chart-tooltip-background)",
+                      border: "1px solid var(--chart-tooltip-border)",
                       borderRadius: 4,
-                      color: "#13222B",
+                      color: "var(--chart-tooltip-text)",
                       fontSize: 13,
                     }}
                     formatter={(value, name) => [
@@ -107,7 +107,7 @@ export default function RevenueChart({
                   <Line
                     type="monotone"
                     dataKey="previous"
-                    stroke="#A7B3BB"
+                    stroke="var(--chart-previous)"
                     strokeWidth={1.5}
                     strokeDasharray="4 4"
                     dot={false}
@@ -116,13 +116,13 @@ export default function RevenueChart({
                   <Line
                     type="monotone"
                     dataKey="current"
-                    stroke="#206871"
+                    stroke="var(--chart-current)"
                     strokeWidth={2.5}
                     dot={false}
                     activeDot={{
                       r: 4,
-                      fill: "#206871",
-                      stroke: "#FFFFFF",
+                      fill: "var(--chart-current)",
+                      stroke: "var(--chart-current-outline)",
                       strokeWidth: 2,
                     }}
                     isAnimationActive={false}

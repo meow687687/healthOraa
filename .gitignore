@@ -48,6 +48,11 @@ pnpm-debug.log*
 prompts.md
 AGENTS.md
 apps/mobile/AGENTS.md
+/context/
+/.lavish/
+
+# Client proposal and working review artifacts; this repository is public.
+/docs/HealthOraa_Final.pdf
 
 # Playwright e2e output
 tests/e2e/test-results/

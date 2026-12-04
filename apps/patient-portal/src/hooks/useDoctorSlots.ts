@@ -3,15 +3,18 @@ import { withSingleFallback } from "@healthoraa/ui";
 import { supabase } from "../lib/supabase";
 import { buildFallbackSlots } from "../lib/slotPlanner";
 import { deviceBookedSlotIds } from "../lib/deviceBookingStore";
+import { usePatient } from "../context/patientState";
 import type { SlotOption } from "../types/consultations";
 
 export const doctorSlotsKey = (doctorId: string) => ["consultations", "slots", doctorId] as const;
 
 // Open future slots for the next eight days. An empty result is a real "fully booked" state, so only
 // a failed read falls back to demo slots. Slots this browser has already booked are hidden.
-export const useDoctorSlots = (doctorId: string) =>
-  useQuery<SlotOption[], Error>({
-    queryKey: doctorSlotsKey(doctorId),
+export const useDoctorSlots = (doctorId: string) => {
+  const patient = usePatient();
+
+  return useQuery<SlotOption[], Error>({
+    queryKey: [...doctorSlotsKey(doctorId), patient.id],
     queryFn: () =>
       withSingleFallback(
         async () => {
@@ -27,7 +30,7 @@ export const useDoctorSlots = (doctorId: string) =>
             .order("start_time", { ascending: true });
           if (error) throw new Error(error.message);
 
-          const taken = deviceBookedSlotIds();
+          const taken = deviceBookedSlotIds(patient.id);
           return (data ?? [])
             .filter((row) => !taken.has(row.id))
             .map((row) => ({
@@ -42,3 +45,4 @@ export const useDoctorSlots = (doctorId: string) =>
         "doctor slots",
       ),
   });
+};

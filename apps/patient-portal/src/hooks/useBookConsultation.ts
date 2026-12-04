@@ -46,7 +46,9 @@ const bookOnServer = async (patientId: string, slotId: string, intake: PatientIn
   return {
     ok: true,
     reference: row.order_id,
-    notice: intakeError ? `The intake form did not reach the clinic: ${intakeError.message}` : null,
+    notice: intakeError
+      ? "Your appointment request reached the clinic, but your health intake did not. Please wait for the clinic to confirm next steps before paying."
+      : null,
     feePaise: row.fee_paise,
     gstPaise: row.gst_paise,
     totalPaise: row.total_paise,
@@ -55,8 +57,8 @@ const bookOnServer = async (patientId: string, slotId: string, intake: PatientIn
 
 const noticeFor = (reason: string | null): string =>
   reason === null
-    ? "This is a demo slot, so the booking is held on this device only."
-    : `The clinic did not take this booking (${reason}). It is held on this device and has not been sent.`;
+    ? "This demo slot is only a local preview. No appointment was sent to the clinic."
+    : "The clinic did not receive this request, so the appointment is not confirmed. Please try again when service is available.";
 
 // Saves a booking request. Live slots go to the server; demo slots and refused bookings are held on this device.
 export const useBookConsultation = () => {
@@ -107,11 +109,9 @@ export const useBookConsultation = () => {
         startsAt: slot.startsAt,
         endsAt: slot.endsAt,
         totalPaise,
-        chiefComplaint: intake.chief_complaint,
-        intake,
         createdAt: new Date().toISOString(),
       };
-      appendDeviceBooking(booking);
+      appendDeviceBooking(patient.id, booking);
       return { ...common, reference, state: "held_on_device", notice: noticeFor(reason) };
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["consultations"] }),

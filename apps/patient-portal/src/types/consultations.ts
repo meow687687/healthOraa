@@ -68,8 +68,6 @@ export interface DeviceBooking {
   startsAt: string;
   endsAt: string;
   totalPaise: number;
-  chiefComplaint: string;
-  intake: PatientIntakeInput;
   createdAt: string;
 }
 

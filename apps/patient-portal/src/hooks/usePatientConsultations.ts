@@ -86,7 +86,7 @@ const fromDeviceBooking = (booking: DeviceBooking): ConsultationItem => ({
   doctorName: booking.doctorName,
   startsAt: booking.startsAt,
   endsAt: booking.endsAt,
-  chiefComplaint: booking.chiefComplaint,
+  chiefComplaint: null,
   reference: booking.reference,
   prescription: null,
   followupExpiresAt: null,
@@ -144,7 +144,7 @@ export const usePatientConsultations = () => {
       const server = isPrototype
         ? await withSingleFallback(live, buildFallbackConsultations(new Date()), "consultations")
         : await live();
-      const device = readDeviceBookings().map(fromDeviceBooking);
+      const device = readDeviceBookings(patient.id).map(fromDeviceBooking);
       return [...device, ...server].sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
     },
   });

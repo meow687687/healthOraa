@@ -1,6 +1,7 @@
 import { CalendarClock } from "lucide-react";
 import { BTN_PRIMARY, PANEL, cn } from "@healthoraa/ui";
 import { usePatientConsultations } from "../../hooks/usePatientConsultations";
+import { useCustomerFeatureFlags } from "../../hooks/useCustomerFeatureFlags";
 import type { ConsultationItem } from "../../types/consultations";
 
 const hasEnded = (item: ConsultationItem, now: number): boolean => Date.parse(item.endsAt) <= now;
@@ -26,9 +27,12 @@ const timeLabel = (visit: ConsultationItem, now: number): string => {
 
 export function NextVisitCard({ onOpen, now }: { onOpen: () => void; now: number }) {
   const query = usePatientConsultations();
+  const availability = useCustomerFeatureFlags();
   const items = query.data ?? [];
   const visit = query.data ? nextVisit(items, now) : null;
   const pending = !visit && query.data ? pendingBooking(items, now) : null;
+  const canBook =
+    !availability.isError && availability.data?.consultations_enabled === true;
 
   return (
     <section aria-labelledby="next-visit-title" className={cn(PANEL, "flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-6")}>
@@ -47,13 +51,36 @@ export function NextVisitCard({ onOpen, now }: { onOpen: () => void; now: number
             </>
           ) : pending ? (
             <>
-              <p className="text-base font-semibold text-text-primary">Booking awaiting confirmation</p>
-              <p className="text-sm text-text-secondary">{pending.doctorName}. No payment was taken in this demo, so the visit is not confirmed.</p>
+              <p className="text-base font-semibold text-text-primary">
+                {pending.state === "held_on_device"
+                  ? "Visit request not sent"
+                  : "Payment needed to confirm"}
+              </p>
+              <p className="text-sm text-text-secondary">
+                {pending.state === "held_on_device"
+                  ? "This request was not sent to the clinic and is not an appointment. Please try again when booking is available."
+                  : `${pending.doctorName}. This visit is not confirmed until payment completes.`}
+              </p>
             </>
           ) : query.isError ? (
             <>
               <p className="text-base font-semibold text-text-primary">Visits could not load</p>
               <p className="text-sm text-text-secondary">Try again in a moment.</p>
+            </>
+          ) : availability.isPending ? (
+            <>
+              <p className="text-base font-semibold text-text-primary">No visit booked</p>
+              <p className="text-sm text-text-secondary">Checking consultation availability.</p>
+            </>
+          ) : availability.isError ? (
+            <>
+              <p className="text-base font-semibold text-text-primary">No visit booked</p>
+              <p className="text-sm text-text-secondary">New bookings are paused until availability can be confirmed.</p>
+            </>
+          ) : !canBook ? (
+            <>
+              <p className="text-base font-semibold text-text-primary">No visit booked</p>
+              <p className="text-sm text-text-secondary">Consultation booking is temporarily paused. Your visit history is still available.</p>
             </>
           ) : (
             <>
@@ -65,7 +92,13 @@ export function NextVisitCard({ onOpen, now }: { onOpen: () => void; now: number
       </div>
       {!query.isPending && (
         <button type="button" onClick={onOpen} className={cn(BTN_PRIMARY, "min-h-[44px] shrink-0 px-5 py-2.5")}>
-          {visit ? "Open visit" : pending ? "Review booking" : "Book a visit"}
+          {visit
+            ? "Open visit"
+            : pending
+              ? "Review booking"
+              : canBook
+                ? "Book a visit"
+                : "View visits"}
         </button>
       )}
     </section>

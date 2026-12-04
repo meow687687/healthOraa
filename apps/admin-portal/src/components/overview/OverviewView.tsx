@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Reveal, SkeletonBlock } from "@healthoraa/ui";
 import { ERROR_BOX } from "../ui/tokens";
@@ -114,6 +114,10 @@ function Dashboard({
   onNavigate: (id: TabId) => void;
 }) {
   const [showAnalytics, setShowAnalytics] = useState(false);
+  const chartContainerRef = useRef<HTMLDivElement>(null);
+  const [shouldLoadChart, setShouldLoadChart] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
   const [isDesktopViewport, setIsDesktopViewport] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -126,6 +130,22 @@ function Dashboard({
     media.addEventListener("change", updateViewport);
     return () => media.removeEventListener("change", updateViewport);
   }, []);
+
+  useEffect(() => {
+    const element = chartContainerRef.current;
+    if (!element || shouldLoadChart) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setShouldLoadChart(true);
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -120px 0px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [isDesktopViewport, showAnalytics, shouldLoadChart]);
   return (
     <>
       <AttentionStrip summary={summary} onNavigate={onNavigate} />
@@ -176,9 +196,15 @@ function Dashboard({
       >
         {showAnalytics || isDesktopViewport ? (
           <>
-            <Suspense fallback={<ChartFallback />}>
-              <RevenueChart summary={summary} />
-            </Suspense>
+            <div ref={chartContainerRef} className="lg:col-span-8">
+              {shouldLoadChart ? (
+                <Suspense fallback={<ChartFallback />}>
+                  <RevenueChart summary={summary} />
+                </Suspense>
+              ) : (
+                <ChartFallback />
+              )}
+            </div>
             <StatusBars summary={summary} />
             <ConsultationFunnel summary={summary} />
             <BookingHeatmap summary={summary} />

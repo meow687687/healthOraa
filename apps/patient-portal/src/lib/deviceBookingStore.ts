@@ -1,21 +1,50 @@
 import type { DeviceBooking } from "../types/consultations";
 
-// Bookings that could not be sent to the clinic. Kept in this browser and labelled as such.
-const STORAGE_KEY = "healthoraa.patient.bookings.v1";
+// Unsent booking summaries live only for the current page session and are scoped
+// by patient. Clinical intake is never written to browser storage.
+const bookingsByPatient = new Map<string, DeviceBooking[]>();
+const LEGACY_STORAGE_KEY = "healthoraa.patient.bookings.v1";
+let legacyBookingNoticePending = false;
 
-const readAll = (): DeviceBooking[] => {
+const removeLegacyBookings = (): void => {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as DeviceBooking[]) : [];
+    if (typeof window !== "undefined") {
+      legacyBookingNoticePending =
+        window.localStorage.getItem(LEGACY_STORAGE_KEY) !== null;
+      if (legacyBookingNoticePending) {
+        window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      }
+    }
   } catch {
-    return [];
+    // The legacy data is ignored even when browser storage is unavailable.
   }
 };
 
-export const readDeviceBookings = (): DeviceBooking[] => readAll();
+removeLegacyBookings();
 
-export const appendDeviceBooking = (booking: DeviceBooking): void => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...readAll(), booking]));
+export const hasLegacyBookingNotice = (): boolean =>
+  legacyBookingNoticePending;
+
+export const dismissLegacyBookingNotice = (): void => {
+  legacyBookingNoticePending = false;
 };
 
-export const deviceBookedSlotIds = (): Set<string> => new Set(readAll().map((booking) => booking.slotId));
+export const readDeviceBookings = (patientId: string): DeviceBooking[] =>
+  bookingsByPatient.get(patientId) ?? [];
+
+export const appendDeviceBooking = (
+  patientId: string,
+  booking: DeviceBooking,
+): void => {
+  bookingsByPatient.set(patientId, [
+    ...readDeviceBookings(patientId),
+    booking,
+  ]);
+};
+
+export const deviceBookedSlotIds = (patientId: string): Set<string> =>
+  new Set(readDeviceBookings(patientId).map((booking) => booking.slotId));
+
+export const clearDeviceBookings = (): void => {
+  bookingsByPatient.clear();
+};

@@ -4,9 +4,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App.tsx";
 import { AuthProvider } from "./context/AuthContext";
 import { PatientProvider } from "./context/PatientContext";
-import { ToastProvider } from "@healthoraa/ui";
+import { ToastProvider, isDemoDataRequested, setDemoDataMode } from "@healthoraa/ui";
 import "@healthoraa/ui/portal-motion.css";
 import "./index.css";
+
+setDemoDataMode(isDemoDataRequested(import.meta.env));
 
 const queryClient = new QueryClient({
   defaultOptions: {

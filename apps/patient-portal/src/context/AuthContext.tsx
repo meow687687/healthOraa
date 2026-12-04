@@ -1,12 +1,12 @@
 import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
-import { AuthSplash, UnauthorizedCard, useAuthSession } from "@healthoraa/ui";
+import { AuthSplash, UnauthorizedCard, isAuthEnabled, useAuthSession } from "@healthoraa/ui";
 import type { AuthSession, AuthUser } from "@healthoraa/ui";
 import { supabase } from "../lib/supabase";
 import LoginView from "../components/auth/LoginView";
 
 // Supabase sign-in is on unless VITE_AUTH_ENABLED=false, which keeps the offline prototype identity.
-const AUTH_ENABLED = import.meta.env.VITE_AUTH_ENABLED !== "false";
+const AUTH_ENABLED = isAuthEnabled(import.meta.env);
 
 const PROTOTYPE_USER: AuthUser = {
   id: "22222222-2222-2222-2222-222222222222",

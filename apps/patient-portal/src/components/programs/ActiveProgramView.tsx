@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Clock3, MessageCircle } from "lucide-react";
 import { BTN_PRIMARY, ERROR_TEXT, SkeletonBlock } from "@healthoraa/ui";
-import { usePatient } from "../../context/PatientContext";
+import { usePatient } from "../../context/patientState";
 import { useActiveProgram } from "../../hooks/useActiveProgram";
 import { useSaveDayLog } from "../../hooks/useSaveDayLog";
 import { WATER_MAX_ML, WATER_STEP_ML } from "../../lib/meals";

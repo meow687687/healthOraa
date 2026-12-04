@@ -1,13 +1,8 @@
 import { cn } from "@healthoraa/ui";
+import { FILTER_OPTIONS } from "./lockerFilters";
+import type { LockerFilter } from "./lockerFilters";
 
-export type LockerFilter = "all" | "blood" | "imaging" | "prescriptions";
-
-export const FILTER_OPTIONS: { id: LockerFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "blood", label: "Blood Panels" },
-  { id: "imaging", label: "Imaging/Scans" },
-  { id: "prescriptions", label: "Prescriptions" },
-];
+export type { LockerFilter } from "./lockerFilters";
 
 // Segmented bar of category filters, each with its count.
 export function CategoryFilter({

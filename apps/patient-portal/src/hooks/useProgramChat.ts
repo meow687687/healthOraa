@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { withFallback } from "@healthoraa/ui";
 import { programMessageSchema } from "@healthoraa/validation";
 import { supabase } from "../lib/supabase";
-import { usePatient } from "../context/PatientContext";
+import { usePatient } from "../context/patientState";
 import { FALLBACK_MESSAGES } from "../lib/programFallback";
 import { appendDeviceMessage, readDeviceMessages } from "../lib/deviceChatStore";
 import type { ActiveProgram, ChatMessage } from "../types/program";

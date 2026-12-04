@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Send } from "lucide-react";
 import { BTN_PRIMARY, Drawer, DrawerHeader, ERROR_BOX, INPUT, LABEL, cn } from "@healthoraa/ui";
-import { usePatient } from "../../context/PatientContext";
+import { usePatient } from "../../context/patientState";
+import { useNow } from "../../hooks/useNow";
 import { useConsultationChat, useSendConsultationMessage } from "../../hooks/useConsultationChat";
 import { formatIstDateTime } from "../../lib/istTime";
 import type { ConsultationItem } from "../../types/consultations";
@@ -13,7 +14,8 @@ export function FollowupChatDrawer({ item, onClose }: { item: ConsultationItem; 
   const thread = useConsultationChat(item.id);
   const send = useSendConsultationMessage(item.id);
   const [draft, setDraft] = useState("");
-  const windowOpen = item.followupExpiresAt !== null && Date.now() <= Date.parse(item.followupExpiresAt);
+  const now = useNow(60_000);
+  const windowOpen = item.followupExpiresAt !== null && now.getTime() <= Date.parse(item.followupExpiresAt);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

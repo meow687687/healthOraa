@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { withSingleFallback } from "@healthoraa/ui";
 import type { Database, ProgramCategory } from "@healthoraa/types";
 import { supabase } from "../lib/supabase";
-import { usePatient } from "../context/PatientContext";
+import { usePatient } from "../context/patientState";
 import { programDayFor } from "../lib/programDay";
 import { FALLBACK_PROGRAM } from "../lib/programFallback";
 import { readMockDayLogs } from "../lib/progressStore";

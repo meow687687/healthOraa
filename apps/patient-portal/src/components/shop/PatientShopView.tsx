@@ -1,6 +1,6 @@
 import { ShoppingBag } from "lucide-react";
 import { ERROR_BOX, EmptyState, LABEL } from "@healthoraa/ui";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/authState";
 import { useCustomerFeatureFlags } from "../../hooks/useCustomerFeatureFlags";
 import { useShopProducts } from "../../hooks/usePatientShop";
 import { ProductCard } from "./ProductCard";

@@ -10,6 +10,8 @@ export * from "./auth";
 export * from "./realtime";
 export * from "./chat";
 export * from "./Toast";
+export { useToast } from "./toastState";
+export type { ToastApi } from "./toastState";
 export * from "./DataTable";
 export * from "./nav";
 export { EmptyState } from "./EmptyState";

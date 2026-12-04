@@ -1,6 +1,8 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { cn } from "./cn";
+import { ToastContext } from "./toastState";
+import type { ToastApi } from "./toastState";
 
 // Every mutation toast leaves the screen after this long.
 export const TOAST_DURATION_MS = 3500;
@@ -12,13 +14,6 @@ interface ToastItem {
   tone: ToastTone;
   message: string;
 }
-
-interface ToastApi {
-  success: (message: string) => void;
-  error: (message: string) => void;
-}
-
-const ToastContext = createContext<ToastApi | null>(null);
 
 const TONE_STYLE: Record<ToastTone, string> = {
   success: "border-accent-emerald/30 text-accent-emerald",
@@ -78,10 +73,4 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       </div>
     </ToastContext.Provider>
   );
-}
-
-export function useToast(): ToastApi {
-  const api = useContext(ToastContext);
-  if (!api) throw new Error("useToast must be used inside ToastProvider");
-  return api;
 }

@@ -1,9 +1,9 @@
-import { createContext, useContext } from "react";
 import type { ReactNode } from "react";
 import { AuthSplash, UnauthorizedCard, isAuthEnabled, useAuthSession } from "@healthoraa/ui";
-import type { AuthSession, AuthUser } from "@healthoraa/ui";
+import type { AuthUser } from "@healthoraa/ui";
 import { supabase } from "../lib/supabase";
 import LoginView from "../components/auth/LoginView";
+import { AuthContext } from "./authState";
 
 // Supabase sign-in is on unless VITE_AUTH_ENABLED=false, which keeps the offline prototype identity.
 const AUTH_ENABLED = isAuthEnabled(import.meta.env);
@@ -14,15 +14,6 @@ const PROTOTYPE_USER: AuthUser = {
   role: "patient",
   fullName: "Priya Mehta",
 };
-
-interface AuthValue {
-  user: AuthUser;
-  isPrototype: boolean;
-  isDemoData: boolean;
-  signOut: AuthSession["signOut"];
-}
-
-const AuthContext = createContext<AuthValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const session = useAuthSession(supabase, { enabled: AUTH_ENABLED, requiredRole: "patient" });
@@ -50,10 +41,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return (
     <AuthContext.Provider value={{ user, isPrototype, isDemoData, signOut: session.signOut }}>{children}</AuthContext.Provider>
   );
-}
-
-export function useAuth(): AuthValue {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
-  return ctx;
 }

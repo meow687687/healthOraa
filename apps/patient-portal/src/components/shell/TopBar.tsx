@@ -1,6 +1,6 @@
 import { AccountMenu, Badge } from "@healthoraa/ui";
-import { useAuth } from "../../context/AuthContext";
-import { usePatient } from "../../context/PatientContext";
+import { useAuth } from "../../context/authState";
+import { usePatient } from "../../context/patientState";
 import { useActiveProgram } from "../../hooks/useActiveProgram";
 
 // "Priya Mehta" -> "PM"

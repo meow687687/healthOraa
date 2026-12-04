@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { patientIntakeSchema } from "@healthoraa/validation";
 import type { PatientIntakeInput } from "@healthoraa/validation";
@@ -32,7 +32,7 @@ export function IntakeForm({
   onBack: () => void;
   onSubmit: (values: PatientIntakeInput) => void;
 }) {
-  const { register, control, handleSubmit, watch, formState } = useForm<PatientIntakeInput>({
+  const { register, control, handleSubmit, formState } = useForm<PatientIntakeInput>({
     resolver: zodResolver(patientIntakeSchema),
     mode: "onTouched",
     defaultValues: initial ?? {
@@ -44,7 +44,7 @@ export function IntakeForm({
     },
   });
   const { errors } = formState;
-  const complaint = watch("chief_complaint") ?? "";
+  const complaint = useWatch({ control, name: "chief_complaint" }) ?? "";
 
   return (
     <form id="booking-intake" noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-6">

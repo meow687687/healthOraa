@@ -62,6 +62,7 @@ export function PortalRail<T extends string>({
   // Opening moves focus into the sheet. Closing, by any route, returns focus to the More button.
   useEffect(() => {
     if (!moreOpen) return;
+    const trigger = moreButton.current;
     sheet.current?.querySelector<HTMLElement>("button")?.focus();
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") setMoreOpen(false);
@@ -69,7 +70,7 @@ export function PortalRail<T extends string>({
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      moreButton.current?.focus();
+      trigger?.focus();
     };
   }, [moreOpen]);
 

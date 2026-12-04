@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { patientIntakeSchema } from "@healthoraa/validation";
 import type { PatientIntakeInput } from "@healthoraa/validation";
 import { supabase } from "../lib/supabase";
-import { usePatient } from "../context/PatientContext";
+import { usePatient } from "../context/patientState";
 import { appendDeviceBooking } from "../lib/deviceBookingStore";
 import { gstOn, rupeesToPaise } from "../lib/money";
 import type { BookingReceipt, BookingRequest, DeviceBooking } from "../types/consultations";

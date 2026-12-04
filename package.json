@@ -9,6 +9,8 @@
     "build": "turbo build",
     "lint": "turbo lint",
     "demo:seed-storage": "node scripts/seed-demo-storage.mjs",
+    "test:unit": "deno test supabase/functions/_shared packages/ui/src",
+    "test:db": "psql \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -v ON_ERROR_STOP=1 -f supabase/tests/shop_checkout.test.sql",
     "test:e2e": "pnpm demo:seed-storage && playwright test -c tests/e2e/playwright.config.ts"
   },
   "keywords": [],

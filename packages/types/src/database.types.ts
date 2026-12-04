@@ -860,6 +860,22 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"place_shop_order_from_lines":
+{ Args: { "p_lines": Json,"p_shipping_address": string }; Returns: {
+              "created_at": string,
+"customer_id": string,
+"id": string,
+"shipping_address": string,
+"status": Database["public"]['Enums']["order_status"],
+"total_amount_inr": number,
+"tracking_number": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "orders"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "publish_schedule":
 { Args: { "p_days"?: number,"p_duration_minutes": number,"p_rules": Json }; Returns: number
                            },

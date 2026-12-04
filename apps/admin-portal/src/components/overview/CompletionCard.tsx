@@ -29,7 +29,7 @@ export function CompletionCard({ summary }: { summary: DashboardSummary }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white/60 px-2 py-3">
+    <div className="rounded-2xl bg-aura-s1/60 px-2 py-3">
       <dt className="text-[12px] text-peach-ink/80">{label}</dt>
       <dd className="mt-1 text-lg font-semibold tabular-nums">{value}</dd>
     </div>

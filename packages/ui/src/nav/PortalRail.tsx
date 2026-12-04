@@ -254,8 +254,8 @@ function Brand({ compact = false }: { compact?: boolean }) {
         compact ? "justify-center" : "px-2",
       )}
     >
-      <div className="flex h-10 w-10 items-center justify-center rounded bg-white">
-        <span className="font-display text-base font-semibold text-frame">H</span>
+      <div className="flex h-10 w-10 items-center justify-center rounded bg-white dark:bg-aura-s2">
+        <span className="font-display text-base font-semibold text-frame dark:text-text-primary">H</span>
       </div>
       {compact ? null : (
         <span className="font-display text-[15px] font-medium text-white">
@@ -271,7 +271,7 @@ const FOCUS_LIGHT = "focus-visible:outline-none focus-visible:ring-2 focus-visib
 
 const STATE: Record<"dark" | "light", { active: string; idle: string; focus: string }> = {
   dark: {
-    active: "bg-white text-frame shadow-aura-elevated",
+    active: "bg-white text-frame shadow-aura-elevated dark:bg-aura-s2 dark:text-text-primary",
     idle: "text-white/75 hover:bg-white/10 hover:text-white",
     focus: FOCUS_DARK,
   },

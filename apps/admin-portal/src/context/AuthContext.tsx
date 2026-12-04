@@ -5,6 +5,7 @@ import { AuthSplash, UnauthorizedCard, useAuthSession } from "@healthoraa/ui";
 import type { AuthSession, AuthUser } from "@healthoraa/ui";
 import { supabase } from "../lib/supabase";
 import LoginView from "../components/auth/LoginView";
+import { ThemeToggle } from "../components/shell/ThemeToggle";
 
 // Supabase sign-in is on unless VITE_AUTH_ENABLED=false, which keeps the offline prototype identity.
 const AUTH_ENABLED = import.meta.env.VITE_AUTH_ENABLED !== "false";
@@ -35,14 +36,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (session.status === "loading") return <AuthSplash label="Checking your session" />;
     if (session.status === "unauthorized") {
       return (
-        <UnauthorizedCard
-          portalLabel="Admin Console"
-          requiredRole="admin"
-          email={session.email}
-          role={session.user?.role ?? null}
-          problem={session.problem}
-          onSignOut={session.signOut}
-        />
+        <div className="relative">
+          <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
+            <ThemeToggle className="border-0 bg-aura-s1/80 shadow-sm backdrop-blur-sm" />
+          </div>
+          <UnauthorizedCard
+            portalLabel="Admin Console"
+            requiredRole="admin"
+            email={session.email}
+            role={session.user?.role ?? null}
+            problem={session.problem}
+            onSignOut={session.signOut}
+          />
+        </div>
       );
     }
     return <LoginView onSignIn={session.signIn} />;

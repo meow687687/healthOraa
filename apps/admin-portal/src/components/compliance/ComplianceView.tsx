@@ -12,7 +12,6 @@ import {
   BTN_TEXT,
   ERROR_BOX,
   NUM,
-  PANEL,
   ROW_MICRO,
   TABLE_HEAD,
   type Tone,
@@ -64,17 +63,16 @@ export default function ComplianceView() {
     <div className="space-y-6">
       <ViewHeader
         icon={FileCheck2}
-        tone="emerald"
         title="DPDPA Requests"
         subtitle={
           requests
             ? `${requests.length} request${requests.length === 1 ? "" : "s"} · ${pendingCount} awaiting resolution`
-            : "Loading requests..."
+            : "Loading requests"
         }
         action={<Badge tone="blue">DPDPA 2023</Badge>}
       />
 
-      <div className={cn(PANEL, "overflow-hidden")}>
+      <div>
         {isLoading && (
           <div className="flex items-center justify-center gap-2 py-16 text-sm text-text-secondary">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading requests...
@@ -85,7 +83,7 @@ export default function ComplianceView() {
 
         {!isLoading && !isError && requests?.length === 0 && (
           <div className="flex flex-col items-center gap-2 py-16 text-center">
-            <p className="text-sm font-semibold text-text-primary">No requests</p>
+            <p className="text-sm font-medium text-text-primary">No requests</p>
             <p className="text-xs text-text-muted">Data export, erasure and consent withdrawal requests appear here.</p>
           </div>
         )}
@@ -166,7 +164,7 @@ export default function ComplianceView() {
                       className="group border-b border-aura-line last:border-0 hover:bg-aura-s2/60 transition-colors align-top"
                     >
                       <td className="px-6 py-4">
-                        <p className="font-semibold text-text-primary">{request.profiles?.full_name ?? "Unknown user"}</p>
+                        <p className="font-medium text-text-primary">{request.profiles?.full_name ?? "Unknown user"}</p>
                         <p className="text-xs font-mono text-text-muted">
                           {request.profiles?.role ?? "—"} · {request.user_id.slice(0, 8)}
                         </p>

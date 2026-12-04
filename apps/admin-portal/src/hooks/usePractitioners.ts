@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { UseMutationResult } from "@tanstack/react-query";
 import type {
   PractitionerDetail,
   Profile,
@@ -89,5 +90,30 @@ export const useTogglePractitionerActive = () => {
     },
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: practitionerKeys.all }),
+  });
+};
+
+export const useSetPractitionerType = (): UseMutationResult<PractitionerDetail, Error, {
+  id: string;
+  practitionerType: PractitionerDetail["practitioner_type"];
+}> => {
+  const queryClient = useQueryClient();
+
+  return useMutation<PractitionerDetail, Error, {
+    id: string;
+    practitionerType: PractitionerDetail["practitioner_type"];
+  }>({
+    mutationFn: async ({ id, practitionerType }): Promise<PractitionerDetail> => {
+      const { data, error } = await supabase
+        .from("practitioner_details")
+        .update({ practitioner_type: practitionerType })
+        .eq("id", id)
+        .select()
+        .single();
+
+      if (error) throw new Error(error.message);
+      return data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: practitionerKeys.all }),
   });
 };

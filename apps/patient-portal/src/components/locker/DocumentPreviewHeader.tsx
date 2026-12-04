@@ -15,7 +15,7 @@ export function DocumentPreviewHeader({
       </p>
       <h2
         id="preview-title"
-        className="text-lg font-bold tracking-tight text-white"
+        className="text-lg font-bold tracking-tight text-text-primary"
       >
         {document.title}
       </h2>

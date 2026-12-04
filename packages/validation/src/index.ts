@@ -8,4 +8,5 @@ export * from "./schedule";
 export * from "./practitioner";
 export * from "./intake";
 export * from "./documents";
+export * from "./portalOperations";
 export * from "./auth";

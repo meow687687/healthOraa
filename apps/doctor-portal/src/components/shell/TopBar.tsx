@@ -42,7 +42,7 @@ export function TopBar({ pageTitle }: { pageTitle: string }) {
           {initialsOf(doctor.displayName)}
         </div>
         <div className="min-w-0">
-          <h1 className="truncate text-lg font-bold tracking-tight text-white lg:text-xl">
+          <h1 className="truncate font-display text-lg font-medium tracking-tight text-text-primary lg:text-xl">
             {pageTitle}
           </h1>
           <p className="truncate text-sm text-text-secondary">

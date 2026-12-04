@@ -32,7 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const user = isPrototype ? PROTOTYPE_USER : session.status === "authorized" ? session.user : null;
 
   if (!user) {
-    if (session.status === "loading") return <AuthSplash label="Checking your session..." />;
+    if (session.status === "loading") return <AuthSplash label="Checking your session" />;
     if (session.status === "unauthorized") {
       return (
         <UnauthorizedCard

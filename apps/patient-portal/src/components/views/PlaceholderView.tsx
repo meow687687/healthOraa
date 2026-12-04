@@ -16,7 +16,7 @@ export function PlaceholderView({
       <div className="rounded-full border border-accent-blue/20 bg-accent-blue/10 p-3 text-accent-blue">
         <Icon className="h-5 w-5" />
       </div>
-      <h2 className="text-lg font-bold tracking-tight text-white">{title}</h2>
+      <h2 className="text-lg font-bold tracking-tight text-text-primary">{title}</h2>
       <p className="max-w-md text-sm text-text-secondary">{description}</p>
     </section>
   );

@@ -15,7 +15,7 @@ export function WaterCard({ waterMl, onAdd }: { waterMl: number; onAdd: () => vo
       </div>
 
       <div className="space-y-1">
-        <p className="font-mono text-3xl font-bold tabular-nums text-white">
+        <p className="font-mono text-3xl font-bold tabular-nums text-text-primary">
           {waterMl.toLocaleString("en-IN")} <span className="text-sm font-medium text-text-muted">ml</span>
         </p>
         <p className="text-xs text-text-muted">
@@ -31,7 +31,10 @@ export function WaterCard({ waterMl, onAdd }: { waterMl: number; onAdd: () => vo
         aria-valuenow={Math.min(waterMl, WATER_GOAL_ML)}
         className="h-2 overflow-hidden rounded-full bg-aura-s3"
       >
-        <div className="h-full rounded-full bg-accent-blue transition-all duration-500" style={{ width: `${percent}%` }} />
+        <div
+          className="h-full w-full origin-left rounded-full bg-accent-blue transition-transform duration-300 motion-reduce:transition-none"
+          style={{ transform: `scaleX(${percent / 100})` }}
+        />
       </div>
 
       <button type="button" onClick={onAdd} className={cn(BTN_PRIMARY, "w-full")}>

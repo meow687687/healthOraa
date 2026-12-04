@@ -184,7 +184,6 @@ export default function PaymentsAuditView() {
     <div className="space-y-6">
       <ViewHeader
         icon={Receipt}
-        tone="emerald"
         title="Payment Reconciliation"
         subtitle={
           payments

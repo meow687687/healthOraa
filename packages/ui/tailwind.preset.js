@@ -1,0 +1,91 @@
+/** @type {import('tailwindcss').Config} */
+const healthoraaPreset = {
+  theme: {
+    extend: {
+      colors: {
+        aura: {
+          canvas: '#f5f5f3',
+          s1: '#ffffff',
+          s2: '#f5f5f3',
+          s3: '#e9ebe9',
+          line: 'rgba(62, 60, 67, 0.12)',
+          line2: 'rgba(62, 60, 67, 0.28)',
+        },
+        frame: '#000647',
+        indigo: '#000647',
+        blush: '#f3eae5',
+        ink: '#2b282f',
+        coral: '#ff7e85',
+        peach: { DEFAULT: '#fdd5c3', ink: '#3e3c43', soft: '#fdd7f5' },
+        bubblegum: '#fdd7f5',
+        mint: '#bdedd5',
+        accent: {
+          blue: '#0e1889',
+          action: '#ff7e85',
+          teal: '#206871',
+          emerald: '#22774d',
+          fern: '#40ac76',
+          amber: '#8a5200',
+          persimmon: '#ffa541',
+          red: '#b02a5b',
+          violet: '#0e1889',
+          orange: '#ffa541',
+          lilac: '#7c80ad',
+          'blue-glow': 'rgba(14, 24, 137, 0.12)',
+          'emerald-glow': 'rgba(64, 172, 118, 0.16)',
+        },
+        text: {
+          primary: '#3e3c43',
+          secondary: '#55525b',
+          muted: '#67636e',
+        },
+      },
+      fontFamily: {
+        sans: ['Arimo', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        display: ['Instrument Sans', 'system-ui', 'sans-serif'],
+        mono: ['Instrument Sans', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        xs: ['13px', { lineHeight: '1.4' }],
+        caption: ['14px', { lineHeight: '1.56' }],
+        body: ['16px', { lineHeight: '1.56' }],
+        'body-lg': ['18px', { lineHeight: '1.33' }],
+        subheading: ['22px', { lineHeight: '1.2' }],
+        'heading-sm': ['27px', { lineHeight: '1.2' }],
+        heading: ['43px', { lineHeight: '1.06' }],
+        'heading-lg': ['56px', { lineHeight: '1.02' }],
+        display: ['83px', { lineHeight: '0.95' }],
+      },
+      letterSpacing: {
+        ui: '0.01em',
+      },
+      fontWeight: {
+        semibold: '500',
+        bold: '600',
+      },
+      borderRadius: {
+        xl: '8px',
+        '2xl': '8px',
+        '3xl': '16px',
+        '4xl': '16px',
+        featured: '15px',
+      },
+      boxShadow: {
+        DEFAULT: '0 0 #0000',
+        sm: '0 0 #0000',
+        md: '0 0 #0000',
+        lg: '0 0 #0000',
+        xl: '0 0 #0000',
+        '2xl': '0 0 #0000',
+        inner: '0 0 #0000',
+        none: '0 0 #0000',
+        'aura-card': '0 0 #0000',
+        'aura-elevated': '0 0 #0000',
+        sheet: '0 0 #0000',
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default healthoraaPreset;

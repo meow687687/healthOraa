@@ -5,7 +5,7 @@ import type { LabReport } from "../../types/patients";
 import { formatDate } from "../../lib/prescriptionOptions";
 
 const PILL =
-  "inline-flex items-center gap-1.5 rounded-full border border-aura-line2 bg-aura-s3 px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:text-text-primary";
+  "inline-flex items-center gap-1.5 rounded border border-aura-line2 bg-aura-s3 px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:text-text-primary";
 
 // Writes the report summary as a text file. Original PDFs and images are not stored yet.
 const downloadSummary = (report: LabReport): void => {
@@ -25,7 +25,7 @@ function LabCard({ report }: { report: LabReport }) {
   return (
     <article className="space-y-3 rounded-2xl border border-aura-line bg-aura-s2 p-4">
       <header className="flex items-start gap-3">
-        <div className="rounded-full border border-accent-blue/20 bg-accent-blue/10 p-2 text-accent-blue">
+        <div className="rounded border border-accent-blue/20 bg-accent-blue/10 p-2 text-accent-blue">
           <Icon className="h-4 w-4" />
         </div>
         <div className="min-w-0 space-y-1">

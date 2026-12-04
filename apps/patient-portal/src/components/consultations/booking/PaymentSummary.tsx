@@ -28,7 +28,7 @@ export function PaymentSummary({
   const row = (label: string, value: string, emphasis = false) => (
     <div className={cn("flex items-center justify-between gap-4 py-2.5", emphasis && "border-t border-aura-line pt-4")}>
       <span className={cn("text-sm", emphasis ? "font-semibold text-text-primary" : "text-text-secondary")}>{label}</span>
-      <span className={cn("font-mono tabular-nums", emphasis ? "text-lg font-bold text-white" : "text-sm text-text-primary")}>{value}</span>
+      <span className={cn("font-mono tabular-nums", emphasis ? "text-lg font-bold text-text-primary" : "text-sm text-text-primary")}>{value}</span>
     </div>
   );
 

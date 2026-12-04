@@ -73,7 +73,7 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
         onKeyDown={(event) => {
           if (event.key === "Tab") event.preventDefault();
         }}
-        className="w-full max-w-lg overflow-hidden rounded-3xl border border-aura-line2 bg-aura-s1 shadow-aura-card">
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-aura-line2 bg-aura-s1">
         <div className="flex items-center gap-3 border-b border-aura-line px-4">
           <Search className="h-4 w-4 text-text-muted" aria-hidden="true" />
           <input

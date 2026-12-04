@@ -61,7 +61,7 @@ export default function ProgramCatalogView() {
           ref={catalogHeadingRef}
           id="program-catalog-title"
           tabIndex={-1}
-          className="rounded-sm text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-aura-canvas sm:text-2xl"
+          className="rounded-sm text-xl font-bold tracking-tight text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-aura-canvas sm:text-2xl"
         >
           Find a program
         </h2>

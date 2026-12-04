@@ -22,7 +22,9 @@ interface PractitionerDataTableProps {
   onAudit: (id: string) => void;
   isLoading: boolean;
   busyId: string | undefined;
+  typeBusyId: string | undefined;
   onToggleActive: (row: PractitionerWithProfile) => void;
+  onSetType: (row: PractitionerWithProfile, practitionerType: PractitionerWithProfile["practitioner_type"]) => void;
 }
 
 type VerificationStatus = PractitionerWithProfile["verification_status"];
@@ -72,7 +74,9 @@ export function PractitionerDataTable({
   onAudit,
   isLoading,
   busyId,
+  typeBusyId,
   onToggleActive,
+  onSetType,
 }: PractitionerDataTableProps) {
   const columns: DataColumn<PractitionerWithProfile>[] = [
     {
@@ -104,6 +108,29 @@ export function PractitionerDataTable({
         <span className="text-text-secondary">{row.qualification}</span>
       ),
       sortValue: (row) => row.qualification,
+      priority: "secondary",
+    },
+    {
+      id: "practice",
+      header: "Practice",
+      cell: (row) => isSeededDemoPractitioner(row.id) ? (
+        <Badge tone="violet">{row.practitioner_type === "nutritionist" ? "Nutrition" : "Medical"}</Badge>
+      ) : (
+        <div onClick={(event) => event.stopPropagation()}>
+          <label className="sr-only" htmlFor={`practice-${row.id}`}>Practice type for {row.profiles.full_name}</label>
+          <select
+            id={`practice-${row.id}`}
+            value={row.practitioner_type}
+            disabled={typeBusyId === row.id}
+            onChange={(event) => onSetType(row, event.target.value as PractitionerWithProfile["practitioner_type"])}
+            className="min-h-11 rounded border border-aura-line2 bg-aura-s1 px-3 text-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue disabled:opacity-60"
+          >
+            <option value="doctor">Medical</option>
+            <option value="nutritionist">Nutrition</option>
+          </select>
+        </div>
+      ),
+      sortValue: (row) => row.practitioner_type,
       priority: "secondary",
     },
     {

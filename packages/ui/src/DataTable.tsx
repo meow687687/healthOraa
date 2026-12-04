@@ -125,7 +125,7 @@ export function DataTable<T>({
                   aria-pressed={selected}
                   onClick={() => filter.onChange(option.id)}
                   className={cn(
-                    "inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 text-[13px] font-semibold transition-colors duration-150 cursor-pointer",
+                    "inline-flex min-h-[40px] items-center gap-2 rounded border px-4 text-[13px] font-semibold transition-colors duration-150 cursor-pointer",
                     selected
                       ? "border-aura-line2 bg-aura-s3 text-text-primary"
                       : "border-transparent text-text-muted hover:text-text-primary",
@@ -150,7 +150,7 @@ export function DataTable<T>({
                     setPage(0);
                   }}
                   placeholder={searchPlaceholder}
-                  className={cn(INPUT, "rounded-full py-2.5 pl-10 text-[13px]")}
+                  className={cn(INPUT, "rounded py-2.5 pl-10 text-[13px]")}
                 />
               </label>
             )}

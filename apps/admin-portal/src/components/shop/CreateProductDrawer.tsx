@@ -136,7 +136,7 @@ export default function CreateProductDrawer({ isOpen, onClose, product }: Create
 
   return (
     <Drawer isOpen={isOpen} onClose={handleClose} labelledBy="product-form-title">
-      <DrawerHeader eyebrow="Wellness Store" title={product ? "Edit Product" : "Create Product"} titleId="product-form-title" onClose={handleClose}>
+      <DrawerHeader eyebrow="Wellness Store" title={product ? "Edit Product" : "Create product"} titleId="product-form-title" onClose={handleClose}>
         <p className="text-xs text-text-secondary">
           {product ? "Update the product details and inventory." : "Add a SKU to the wellness store catalog."}
         </p>
@@ -249,7 +249,7 @@ export default function CreateProductDrawer({ isOpen, onClose, product }: Create
 
         <div className="flex flex-col gap-3 pt-6 border-t border-aura-line">
           <button type="submit" disabled={isSaving} className={BTN_PRIMARY_BLOCK}>
-            {isSaving ? "Saving..." : product ? "Save Changes" : "Create Product"}
+            {isSaving ? "Saving" : product ? "Save changes" : "Create product"}
           </button>
           <button type="button" onClick={handleClose} className={BTN_SECONDARY_BLOCK}>
             Cancel

@@ -3,6 +3,7 @@ import { ShieldCheck, Stethoscope } from "lucide-react";
 import type { PractitionerWithProfile } from "../../hooks/usePractitioners";
 import {
   usePractitioners,
+  useSetPractitionerType,
   useTogglePractitionerActive,
 } from "../../hooks/usePractitioners";
 import { cn } from "../../lib/cn";
@@ -21,6 +22,7 @@ export default function PractitionersView() {
   const [auditId, setAuditId] = useState<string | null>(null);
   const { data, isLoading, isError, error } = usePractitioners();
   const toggleActive = useTogglePractitionerActive();
+  const setPractitionerType = useSetPractitionerType();
   const practitioners = data ?? [];
   const busyId = toggleActive.isPending
     ? toggleActive.variables?.id
@@ -35,12 +37,17 @@ export default function PractitionersView() {
   const handleToggle = (row: PractitionerWithProfile): void => {
     toggleActive.mutate({ id: row.id, isActive: !row.is_active });
   };
+  const handleSetType = (row: PractitionerWithProfile, practitionerType: PractitionerWithProfile["practitioner_type"]): void => {
+    setPractitionerType.mutate({ id: row.id, practitionerType });
+  };
+  const typeBusyId = setPractitionerType.isPending
+    ? setPractitionerType.variables?.id
+    : undefined;
 
   return (
     <div className="space-y-6">
       <ViewHeader
         icon={Stethoscope}
-        tone="blue"
         title="Practitioners"
         subtitle={
           data
@@ -70,11 +77,18 @@ export default function PractitionersView() {
             onAudit={setAuditId}
             isLoading={isLoading}
             busyId={busyId}
+            typeBusyId={typeBusyId}
             onToggleActive={handleToggle}
+            onSetType={handleSetType}
           />
           {toggleActive.isError && (
             <p className="border-t border-aura-line px-6 py-3 text-xs text-accent-red">
               Could not update status: {toggleActive.error.message}
+            </p>
+          )}
+          {setPractitionerType.isError && (
+            <p role="alert" className="border-t border-aura-line px-6 py-3 text-xs text-accent-red">
+              Could not update practice type: {setPractitionerType.error.message}
             </p>
           )}
         </div>

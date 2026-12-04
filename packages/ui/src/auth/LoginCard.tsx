@@ -108,7 +108,7 @@ export function LoginCard({
                 type="button"
                 disabled={submitting}
                 onClick={() => signInAs(persona)}
-                className="flex w-full items-center justify-between gap-3 rounded-full border border-accent-blue/30 bg-accent-blue/10 px-5 py-2.5 text-left text-sm font-semibold text-accent-blue transition-colors hover:bg-accent-blue/20 disabled:opacity-60"
+                className="flex w-full items-center justify-between gap-3 rounded border border-accent-blue/30 bg-accent-blue/10 px-5 py-2.5 text-left text-sm font-semibold text-accent-blue transition-colors hover:bg-accent-blue/20 disabled:opacity-60"
               >
                 <span>{persona.label}</span>
                 <span className="truncate font-mono text-xs font-normal text-text-muted">{persona.email}</span>

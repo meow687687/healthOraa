@@ -30,7 +30,7 @@ export function FollowUpPicker({
               aria-pressed={selected}
               onClick={() => onChange(days)}
               className={cn(
-                "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                "rounded border px-3 py-1.5 text-xs font-semibold transition-colors",
                 selected
                   ? "border-accent-blue/30 bg-accent-blue/10 text-accent-blue"
                   : "border-aura-line bg-aura-s2 text-text-secondary hover:text-text-primary",

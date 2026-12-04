@@ -10,7 +10,7 @@ import { Badge } from "../ui/Badge";
 import { ActiveSwitch } from "../ui/Switch";
 import { RowActions } from "../ui/RowActions";
 import { ViewHeader } from "../ui/ViewHeader";
-import { BTN_PRIMARY, ERROR_BOX, MONEY, NUM, PANEL, ROW_MICRO, TABLE_HEAD } from "../ui/tokens";
+import { BTN_PRIMARY, ERROR_BOX, MONEY, NUM, ROW_MICRO, TABLE_HEAD } from "../ui/tokens";
 import { cn } from "../../lib/cn";
 
 export default function ShopView() {
@@ -32,12 +32,11 @@ export default function ShopView() {
     <div className="space-y-6">
       <ViewHeader
         icon={ShoppingBag}
-        tone="violet"
         title="Wellness Store Catalog"
         subtitle={
           products
             ? `${products.length} SKU${products.length === 1 ? "" : "s"} · ${lowStockCount} low stock`
-            : "Loading catalog..."
+            : "Loading catalog"
         }
         action={
           <button
@@ -49,12 +48,12 @@ export default function ShopView() {
             className={BTN_PRIMARY}
           >
             <Plus className="w-4 h-4" />
-            Create Product
+            Create product
           </button>
         }
       />
 
-      <div className={cn(PANEL, "overflow-hidden")}>
+      <div>
         {isLoading && (
           <div className="flex items-center justify-center gap-2 py-16 text-sm text-text-secondary">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading products...
@@ -68,7 +67,7 @@ export default function ShopView() {
             icon={ShoppingBag}
             title="No products yet"
             description="Add a SKU to start stocking the wellness store."
-            action={{ label: "Create Product", onClick: () => setIsDrawerOpen(true) }}
+            action={{ label: "Create product", onClick: () => setIsDrawerOpen(true) }}
             className="border-0 bg-transparent shadow-none"
           />
         )}
@@ -140,7 +139,7 @@ export default function ShopView() {
                         isSelected ? "bg-aura-s2" : "hover:bg-aura-s2/60",
                       )}
                     >
-                      <td className="px-6 py-4 font-mono font-semibold whitespace-nowrap text-text-primary">{product.sku}</td>
+                      <td className="px-6 py-4 font-mono font-medium whitespace-nowrap text-text-primary">{product.sku}</td>
                       <td className="px-6 py-4">
                         <p className="text-text-primary">{product.title}</p>
                         {product.description && (
@@ -153,7 +152,7 @@ export default function ShopView() {
                       <td className={cn("px-6 py-4", MONEY)}>{formatInr(product.price_inr)}</td>
                       <td className="px-6 py-4">
                         <span className="inline-flex items-center gap-2">
-                          <span className={cn(NUM, isLow && "text-accent-amber font-semibold")}>
+                          <span className={cn(NUM, isLow && "text-accent-amber font-medium")}>
                             {product.stock_count}
                           </span>
                           {isLow && <Badge tone="amber">Low</Badge>}

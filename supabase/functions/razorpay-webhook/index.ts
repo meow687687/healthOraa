@@ -546,15 +546,14 @@ Deno.serve(async (request) => {
       }
     }
   } else if (orderLog.entity_type === "program") {
-    const { data: enrolmentId, error: enrolmentError } = await supabase.rpc("fulfill_program_enrolment", {
-      p_patient_id: orderLog.user_id,
-      p_program_id: orderLog.entity_id,
+    const { data: fulfilment, error: enrolmentError } = await supabase.rpc("fulfill_program_enrolment_from_payment", {
       p_order_id: orderId,
+      p_payment_id: paymentId,
     });
-    if (enrolmentError) {
+    if (enrolmentError || !fulfilment?.[0]) {
       return jsonResponse({ error: "Payment saved, but enrolment could not be activated." }, 500);
     }
-    if (enrolmentId === null) {
+    if (fulfilment[0].enrolment_id === null && !fulfilment[0].duplicate) {
       return jsonResponse({
         received: true,
         status: "captured",

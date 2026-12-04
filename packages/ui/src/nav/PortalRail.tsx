@@ -100,14 +100,14 @@ export function PortalRail<T extends string>({
     <>
       <aside
         aria-label="Main navigation"
-        className="fixed inset-y-0 left-0 z-30 hidden w-[232px] flex-col border-r border-aura-line bg-aura-s1 px-3 py-5 xl:flex"
+        className="fixed inset-y-0 left-0 z-30 hidden w-[232px] flex-col border-r border-white/15 bg-frame px-3 py-5 xl:flex"
       >
         <Brand />
         <nav className="mt-8 flex-1 space-y-6 overflow-y-auto">
           {groups.map((group) => (
             <div key={group.id}>
               {group.title ? (
-                <p className="px-3 pb-2 text-[13px] font-semibold text-text-muted">
+                <p className="px-3 pb-2 text-[13px] font-semibold text-white/70">
                   {group.title}
                 </p>
               ) : null}
@@ -119,6 +119,7 @@ export function PortalRail<T extends string>({
                       active={active === item.id}
                       onSelect={choose}
                       layout="wide"
+                      tone="dark"
                     />
                   </li>
                 ))}
@@ -127,13 +128,13 @@ export function PortalRail<T extends string>({
           ))}
         </nav>
         {footer ? (
-          <div className="mt-4 px-3 text-[13px] text-text-muted">{footer}</div>
+          <div className="mt-4 px-3 text-[13px] text-white/70">{footer}</div>
         ) : null}
       </aside>
 
       <aside
         aria-label="Main navigation"
-        className="fixed inset-y-0 left-0 z-30 hidden w-16 flex-col items-center gap-6 border-r border-aura-line bg-aura-s1 py-5 md:flex xl:hidden"
+        className="fixed inset-y-0 left-0 z-30 hidden w-16 flex-col items-center gap-6 border-r border-white/15 bg-frame py-5 md:flex xl:hidden"
       >
         <Brand compact />
         <nav className="flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto">
@@ -144,6 +145,7 @@ export function PortalRail<T extends string>({
               active={active === item.id}
               onSelect={choose}
               layout="icon"
+              tone="dark"
               onHint={setTip}
             />
           ))}
@@ -167,6 +169,7 @@ export function PortalRail<T extends string>({
             active={active === item.id}
             onSelect={choose}
             layout="bar"
+            tone="light"
           />
         ))}
         {overflow.length > 0 ? (
@@ -192,7 +195,7 @@ export function PortalRail<T extends string>({
       {tip ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-[60] hidden -translate-y-1/2 whitespace-nowrap rounded-lg border border-aura-line2 bg-aura-s3 px-2.5 py-1.5 text-[13px] text-text-primary shadow-aura-elevated md:block xl:hidden"
+          className="pointer-events-none fixed z-[60] hidden -translate-y-1/2 whitespace-nowrap rounded-lg border border-aura-line2 bg-frame px-2.5 py-1.5 text-[13px] text-white shadow-aura-elevated md:block xl:hidden"
           style={{ top: tip.top, left: tip.left }}
         >
           {tip.label}
@@ -212,7 +215,7 @@ export function PortalRail<T extends string>({
             aria-label="All sections"
             onKeyDown={trapFocus}
             onMouseDown={(event) => event.stopPropagation()}
-            className="absolute inset-x-3 bottom-20 rounded-3xl border border-aura-line bg-aura-s1 p-4 shadow-aura-card"
+            className="absolute inset-x-3 bottom-20 rounded-featured border border-aura-line bg-aura-s1 p-4 shadow-sheet"
           >
             {groups.map((group) => (
               <div key={group.id} className="mb-4 last:mb-0">
@@ -229,6 +232,7 @@ export function PortalRail<T extends string>({
                         active={active === item.id}
                         onSelect={choose}
                         layout="wide"
+                        tone="light"
                       />
                     </li>
                   ))}
@@ -250,11 +254,11 @@ function Brand({ compact = false }: { compact?: boolean }) {
         compact ? "justify-center" : "px-2",
       )}
     >
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-blue">
-        <span className="text-base font-extrabold text-aura-canvas">H</span>
+      <div className="flex h-10 w-10 items-center justify-center rounded bg-white">
+        <span className="font-display text-base font-semibold text-frame">H</span>
       </div>
       {compact ? null : (
-        <span className="text-[15px] font-semibold text-text-primary">
+        <span className="font-display text-[15px] font-medium text-white">
           Healthoraa
         </span>
       )}
@@ -262,26 +266,40 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
-const FOCUS =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue";
+const FOCUS_DARK = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-frame";
+const FOCUS_LIGHT = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue";
+
+const STATE: Record<"dark" | "light", { active: string; idle: string; focus: string }> = {
+  dark: {
+    active: "bg-white text-frame shadow-aura-elevated",
+    idle: "text-white/75 hover:bg-white/10 hover:text-white",
+    focus: FOCUS_DARK,
+  },
+  light: {
+    active: "bg-aura-s3 text-text-primary",
+    idle: "text-text-muted hover:bg-aura-s2 hover:text-text-primary",
+    focus: FOCUS_LIGHT,
+  },
+};
 
 function NavButton<T extends string>({
   item,
   active,
   onSelect,
   layout,
+  tone,
   onHint,
 }: {
   item: PortalNavItem<T>;
   active: boolean;
   onSelect: (id: T) => void;
   layout: "wide" | "icon" | "bar";
+  tone: "dark" | "light";
   onHint?: (tip: { label: string; top: number; left: number } | null) => void;
 }) {
   const Icon = item.icon;
-  const stateClass = active
-    ? "bg-aura-s3 text-text-primary shadow-aura-elevated"
-    : "text-text-muted hover:bg-aura-s2 hover:text-text-primary";
+  const style = STATE[tone];
+  const stateClass = active ? style.active : style.idle;
   if (layout === "wide") {
     return (
       <button
@@ -290,12 +308,12 @@ function NavButton<T extends string>({
         aria-current={active ? "page" : undefined}
         className={cn(
           "flex min-h-[44px] w-full items-center gap-3 rounded-2xl px-3 transition-colors duration-150 cursor-pointer",
-          FOCUS,
+          style.focus,
           stateClass,
         )}
       >
         <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-        <span className="text-sm font-medium">{item.label}</span>
+        <span className="font-display text-sm font-medium tracking-normal">{item.label}</span>
       </button>
     );
   }
@@ -308,7 +326,7 @@ function NavButton<T extends string>({
         aria-label={item.label}
         className={cn(
           "flex min-h-[44px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 transition-colors duration-150 cursor-pointer",
-          FOCUS,
+          style.focus,
           stateClass,
         )}
       >
@@ -339,8 +357,8 @@ function NavButton<T extends string>({
       aria-current={active ? "page" : undefined}
       aria-label={item.label}
       className={cn(
-        "flex h-11 w-11 items-center justify-center rounded-2xl transition-colors duration-150 cursor-pointer",
-        FOCUS,
+        "flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 cursor-pointer",
+        style.focus,
         stateClass,
       )}
     >

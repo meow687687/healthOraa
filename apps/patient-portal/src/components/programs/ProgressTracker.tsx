@@ -30,14 +30,14 @@ export function ProgressTracker({ program }: { program: ActiveProgram }) {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="font-mono text-2xl font-bold tabular-nums text-white">{currentDay}</span>
+            <span className="font-mono text-2xl font-bold tabular-nums text-text-primary">{currentDay}</span>
             <span className="font-mono text-[11px] text-text-muted">of {durationDays}</span>
           </div>
         </div>
 
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className={LABEL}>{program.title}</p>
-          <h2 id="progress-title" className="text-xl font-bold tracking-tight text-white">
+          <h2 id="progress-title" className="text-xl font-bold tracking-tight text-text-primary">
             Day {currentDay} of {durationDays}
           </h2>
           <p className="text-sm text-text-secondary">

@@ -111,13 +111,14 @@ export function Drawer({
     <div
       inert={!isOpen}
       className={cn(
-        "fixed inset-0 z-50 transition-opacity duration-200",
+        "healthoraa-drawer-overlay fixed inset-0 z-50",
         isOpen ? "opacity-100" : "pointer-events-none opacity-0",
       )}
+      data-state={isOpen ? "open" : "closed"}
       aria-hidden={!isOpen}
     >
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 bg-black/50"
         onClick={() => onCloseRef.current()}
       />
       <aside
@@ -125,8 +126,9 @@ export function Drawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
+        data-state={isOpen ? "open" : "closed"}
         className={cn(
-          "fixed right-0 top-0 h-full w-full max-w-lg bg-aura-s1 border-l border-aura-line p-8 shadow-2xl flex flex-col justify-between overflow-y-auto transition-transform duration-[250ms]",
+          "healthoraa-drawer-panel fixed right-0 top-0 h-full w-full max-w-lg bg-aura-s1 border-l border-aura-line p-8 shadow-2xl flex flex-col justify-between overflow-y-auto",
           isOpen ? "translate-x-0" : "translate-x-full",
           className,
         )}
@@ -159,7 +161,7 @@ export function DrawerHeader({
         <h2
           id={titleId}
           tabIndex={-1}
-          className="rounded-sm text-lg font-bold text-white tracking-tight break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-aura-s1"
+          className="rounded-sm font-display text-subheading font-medium text-text-primary tracking-tight break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-aura-s1"
         >
           {title}
         </h2>

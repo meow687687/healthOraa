@@ -17,6 +17,7 @@ export interface ActiveProgram {
   currentDay: number;
   startsAt: string;
   expiresAt: string;
+  assignmentStatus: "pending" | "assigned" | "not_required";
   nutritionist: { name: string } | null;
   latestNote: ProgramNote | null;
   dataSource: "live" | "mock";

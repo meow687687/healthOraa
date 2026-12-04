@@ -14,7 +14,7 @@ export function SessionPill({
 }) {
   const meta = ROLE_META[role];
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-full border border-aura-line2 bg-aura-s2 py-1 pl-3 pr-1">
+    <div className="flex min-w-0 items-center gap-2 rounded border border-aura-line2 bg-aura-s2 py-1 pl-3 pr-1">
       <span aria-hidden="true" className={cn("h-2 w-2 shrink-0 rounded-full", meta.dot)} />
       <span className="min-w-0 truncate font-mono text-xs text-text-secondary" title={email}>
         {email}

@@ -5,12 +5,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from '../src/auth/AuthProvider';
 import { PushRegistration } from '../src/auth/PushRegistration';
 import { COLORS } from '../constants/theme';
+import { Sentry } from '../lib/monitoring';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1 } },
 });
 
-export default function RootLayout() {
+function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
@@ -21,6 +22,8 @@ export default function RootLayout() {
     </QueryClientProvider>
   );
 }
+
+export default Sentry.wrap(RootLayout);
 
 // Tabs exist only for a signed-in patient. The sign-in screen exists only while signed out.
 function AuthGate() {

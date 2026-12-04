@@ -146,7 +146,7 @@ export default function ConsultationQueueView() {
           )}
         >
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-white">
+            <h2 className="text-lg font-bold tracking-tight text-text-primary">
               Today&apos;s Queue
             </h2>
             <p className="mt-0.5 text-xs text-text-secondary">

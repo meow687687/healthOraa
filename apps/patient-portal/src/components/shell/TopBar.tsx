@@ -28,7 +28,7 @@ export function TopBar() {
           <p className="text-xs font-semibold text-text-muted">
             Healthoraa · Patient
           </p>
-          <p className="truncate text-base font-bold tracking-tight text-white md:overflow-visible md:text-clip md:whitespace-normal lg:text-lg">
+          <p className="truncate text-base font-bold tracking-tight text-text-primary md:overflow-visible md:text-clip md:whitespace-normal lg:text-lg">
             {patient.displayName}
           </p>
         </div>

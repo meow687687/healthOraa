@@ -98,7 +98,7 @@ export function SlotPicker({
                 onClick={() => setChosenDay(key)}
                 className={cn(
                   "flex min-w-[5.5rem] shrink-0 snap-start flex-col items-center gap-1 rounded-2xl border px-3 py-3 transition-colors",
-                  on ? "border-accent-blue bg-accent-blue/15 text-white" : "border-aura-line2 bg-aura-s2 text-text-secondary hover:text-text-primary",
+                  on ? "border-accent-blue bg-accent-blue/15 text-accent-blue" : "border-aura-line2 bg-aura-s2 text-text-secondary hover:text-text-primary",
                 )}
               >
                 <span className="text-[11px] font-mono uppercase tracking-wider">{formatIstWeekday(date)}</span>

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { appendByTime, watchTables } from "@healthoraa/ui";
 import { consultationMessageSchema } from "@healthoraa/validation";
 import { supabase } from "../lib/supabase";
-import { usePatient } from "../context/PatientContext";
+import { usePatient } from "../context/patientState";
 
 export interface ChatMessage {
   id: string;

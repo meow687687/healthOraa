@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 export const useObjectUrl = (file: File | null): string | null => {
   const [url, setUrl] = useState<string | null>(null);
 
+  /* eslint-disable react-hooks/set-state-in-effect -- syncs with the browser object URL registry */
   useEffect(() => {
     if (!file) {
       setUrl(null);
@@ -13,6 +14,7 @@ export const useObjectUrl = (file: File | null): string | null => {
     setUrl(next);
     return () => URL.revokeObjectURL(next);
   }, [file]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   return url;
 };

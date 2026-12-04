@@ -11,7 +11,7 @@ import type {
 } from "@healthoraa/validation";
 import type { Database, Enums } from "@healthoraa/types";
 import { supabase } from "../lib/supabase";
-import { usePatient } from "../context/PatientContext";
+import { usePatient } from "../context/patientState";
 import { buildBiomarkers } from "../lib/biomarkers";
 import type { BiomarkerRow } from "../lib/biomarkers";
 import { FALLBACK_BIOMARKERS, FALLBACK_DOCUMENTS } from "../lib/lockerFallback";

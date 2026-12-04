@@ -3,23 +3,11 @@ import { CalendarPlus, Video } from "lucide-react";
 import { BTN_PRIMARY, Badge, LABEL, PANEL, cn } from "@healthoraa/ui";
 import { useNow } from "../../hooks/useNow";
 import { buildAppointmentIcs, downloadIcs } from "../../lib/calendar";
+import { formatCountdown } from "../../lib/countdown";
 import { formatIstDateTime } from "../../lib/istTime";
 import type { ConsultationItem, ConsultationState } from "../../types/consultations";
 
 const JOIN_WINDOW_MS = 10 * 60_000;
-const pad = (value: number): string => String(value).padStart(2, "0");
-
-// "2d 04h 12m 09s" when more than a day away, "04:12:09" inside a day, "Starting now" once it has begun.
-export const formatCountdown = (ms: number): string => {
-  if (ms <= 0) return "Starting now";
-  const totalSeconds = Math.floor(ms / 1000);
-  const days = Math.floor(totalSeconds / 86_400);
-  const hours = Math.floor((totalSeconds % 86_400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return days > 0 ? `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s` : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-};
-
 const STATE_BADGE: Record<ConsultationState, { tone: "emerald" | "amber" | "neutral"; label: string }> = {
   confirmed: { tone: "emerald", label: "Confirmed" },
   awaiting_payment: { tone: "amber", label: "Awaiting payment verification" },

@@ -1,5 +1,4 @@
 import {
-  Area,
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
@@ -51,7 +50,7 @@ export default function RevenueChart({
             >
               <li className="inline-flex items-center gap-2">
                 <span
-                  className="h-2.5 w-2.5 rounded-sm bg-accent-blue"
+                  className="h-2.5 w-2.5 rounded-sm bg-accent-teal"
                   aria-hidden="true"
                 />
                 This period
@@ -74,26 +73,10 @@ export default function RevenueChart({
                   data={rows}
                   margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
                 >
-                  <defs>
-                    <linearGradient
-                      id="revenueFill"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="0%"
-                        stopColor="#4D90FF"
-                        stopOpacity={0.35}
-                      />
-                      <stop offset="100%" stopColor="#4D90FF" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid stroke="#1D2130" vertical={false} />
+                  <CartesianGrid stroke="#E8EEF1" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fill: "#838899", fontSize: 12 }}
+                    tick={{ fill: "#5E6C76", fontSize: 12 }}
                     tickLine={false}
                     axisLine={false}
                     interval="preserveStartEnd"
@@ -101,18 +84,18 @@ export default function RevenueChart({
                   />
                   <YAxis
                     tickFormatter={formatInrCompact}
-                    tick={{ fill: "#838899", fontSize: 12 }}
+                    tick={{ fill: "#5E6C76", fontSize: 12 }}
                     tickLine={false}
                     axisLine={false}
                     width={64}
                   />
                   <Tooltip
-                    cursor={{ stroke: "#838899", strokeOpacity: 0.4 }}
+                    cursor={{ stroke: "#5E6C76", strokeOpacity: 0.4 }}
                     contentStyle={{
-                      background: "#1D2130",
-                      border: "1px solid rgba(255,255,255,0.14)",
-                      borderRadius: 12,
-                      color: "#F4F6FB",
+                      background: "#FFFFFF",
+                      border: "1px solid rgba(16, 42, 52, 0.16)",
+                      borderRadius: 4,
+                      color: "#13222B",
                       fontSize: 13,
                     }}
                     formatter={(value, name) => [
@@ -121,21 +104,27 @@ export default function RevenueChart({
                     ]}
                     labelFormatter={(label) => String(label)}
                   />
-                  <Area
+                  <Line
                     type="monotone"
-                    dataKey="current"
-                    stroke="#4D90FF"
-                    strokeWidth={2}
-                    fill="url(#revenueFill)"
+                    dataKey="previous"
+                    stroke="#A7B3BB"
+                    strokeWidth={1.5}
+                    strokeDasharray="4 4"
+                    dot={false}
                     isAnimationActive={false}
                   />
                   <Line
                     type="monotone"
-                    dataKey="previous"
-                    stroke="#838899"
-                    strokeWidth={1.5}
-                    strokeDasharray="5 4"
+                    dataKey="current"
+                    stroke="#206871"
+                    strokeWidth={2.5}
                     dot={false}
+                    activeDot={{
+                      r: 4,
+                      fill: "#206871",
+                      stroke: "#FFFFFF",
+                      strokeWidth: 2,
+                    }}
                     isAnimationActive={false}
                   />
                 </ComposedChart>
